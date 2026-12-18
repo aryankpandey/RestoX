@@ -442,6 +442,162 @@
       opacity: 1;
     }
 
+    /* ============================================================
+       RESTOX AI — Floating "Ask RESTOX AI" Button & Panel
+       Motion policy: Hover-only transitions. No pulse/autoplay.
+       ============================================================ */
+    .rx-fab-ai {
+      position: fixed;
+      right: 22px;
+      bottom: 82px;
+      z-index: 1042;
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      background: #121613;
+      color: var(--rx-accent);
+      border: 1px solid var(--rx-accent-border);
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      overflow: hidden;
+      transition: padding 0.22s ease, gap 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+    .rx-fab-ai.rx-fab-ai-low { bottom: 22px; }
+    .rx-fab-ai-label {
+      max-width: 0;
+      opacity: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: max-width 0.24s ease, opacity 0.2s ease;
+    }
+    .rx-fab-ai:hover, .rx-fab-ai:focus-visible {
+      padding: 12px 18px;
+      gap: 9px;
+      background: var(--rx-elevated);
+      border-color: var(--rx-accent);
+      color: var(--rx-text);
+      transform: translateY(-2px);
+    }
+    .rx-fab-ai:hover .rx-fab-ai-label, .rx-fab-ai:focus-visible .rx-fab-ai-label {
+      max-width: 150px;
+      opacity: 1;
+    }
+    .rx-fab-ai-count {
+      position: fixed;
+      right: 18px;
+      bottom: 118px;
+      z-index: 1043;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--rx-danger);
+      color: #0B0D0C;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      border: 2px solid #0B0D0C;
+    }
+    .rx-fab-ai-count.low { bottom: 58px; }
+
+    .rx-ai-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 142px;
+      z-index: 1050;
+      width: 390px;
+      max-width: calc(100vw - 28px);
+      max-height: min(610px, calc(100vh - 165px));
+      background: var(--rx-card);
+      border: 1px solid var(--rx-accent-border);
+      border-radius: var(--rx-radius-lg);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .rx-ai-panel.low {
+      bottom: 82px;
+      max-height: min(610px, calc(100vh - 110px));
+    }
+    .rx-ai-panel-header {
+      background: var(--rx-bg-2);
+      border-bottom: 1px solid var(--rx-border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rx-ai-panel-messages {
+      padding: 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 180px;
+      background: var(--rx-bg);
+    }
+    .rx-ai-chip {
+      background: var(--rx-elevated);
+      color: #d6ddd3;
+      border: 1px solid var(--rx-border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+    .rx-ai-chip:hover {
+      border-color: var(--rx-accent);
+      color: var(--rx-accent);
+      background: var(--rx-accent-dim);
+    }
+    .rx-ai-status-expired { background: rgba(255, 86, 86, 0.18); color: #FF8E8E; border-color: rgba(255, 86, 86, 0.45); }
+    .rx-ai-status-critical { background: var(--rx-danger-dim); color: var(--rx-danger); border-color: rgba(255, 119, 119, 0.4); }
+    .rx-ai-status-missing { background: rgba(214, 130, 255, 0.14); color: #E2A8FF; border-color: rgba(214, 130, 255, 0.4); }
+    .rx-ai-status-expiring { background: rgba(255, 166, 77, 0.15); color: #FFB366; border-color: rgba(255, 166, 77, 0.42); }
+    .rx-ai-status-low { background: var(--rx-warning-dim); color: var(--rx-warning); border-color: rgba(255, 198, 109, 0.4); }
+    .rx-ai-status-overstock { background: var(--rx-info-dim); color: var(--rx-info); border-color: rgba(128, 212, 255, 0.4); }
+    .rx-ai-status-healthy { background: var(--rx-success-dim); color: var(--rx-success); border-color: rgba(125, 227, 154, 0.36); }
+
+    .rx-ai-notif {
+      background: var(--rx-bg-2);
+      border: 1px solid var(--rx-border);
+      border-left: 3px solid var(--rx-border);
+      border-radius: var(--rx-radius-sm);
+      padding: 13px 15px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .rx-ai-notif:hover { border-color: var(--rx-accent-border); transform: translateY(-1px); }
+    .rx-ai-notif.sev-critical { border-left-color: var(--rx-danger); }
+    .rx-ai-notif.sev-high { border-left-color: var(--rx-warning); }
+    .rx-ai-notif.sev-medium { border-left-color: var(--rx-info); }
+    .rx-ai-notif.sev-info { border-left-color: var(--rx-accent); }
+    .rx-ai-notif.is-read { opacity: 0.72; }
+
+    .rx-ai-summary-box {
+      background: var(--rx-bg-2);
+      border: 1px solid var(--rx-accent-border);
+      border-radius: var(--rx-radius);
+      padding: 18px 20px;
+    }
+    .rx-ai-score-ring {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
     /* Table Banner (QR Mode) */
     .rx-table-banner {
       background: var(--rx-bg-2);
@@ -764,6 +920,9 @@
   <!-- Main Application Mount -->
   <div id="app"></div>
 
+  <!-- Floating Ask RESTOX AI Button & Compact Panel -->
+  <div id="rxAiAssistantRoot"></div>
+
   <!-- Cart Offcanvas Drawer (Mobile & Quick Access) -->
   <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
     <div class="offcanvas-header border-bottom" style="border-color: var(--rx-border) !important;">
@@ -831,7 +990,8 @@
       tables: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z"/></svg>',
       menu: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
       inventory: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>',
-      ai: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 001.3 1.3L21 12l-5.8 1.9a2 2 0 00-1.3 1.3L12 21l-1.9-5.8a2 2 0 00-1.3-1.3L3 12l5.8-1.9a2 2 0 001.3-1.3L12 3z"/></svg>',
+      ai: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="6" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.8l1.65 3.55L17.2 12l-3.55 1.65L12 17.2l-1.65-3.55L6.8 12l3.55-1.65L12 6.8z" fill="currentColor"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>',
+      aiMark: '<svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="7" fill="#0B0D0C" stroke="#C6FF4D" stroke-width="1.8"/><path d="M14 6.5l2.1 5.4L21.5 14l-5.4 2.1L14 21.5l-2.1-5.4L6.5 14l5.4-2.1L14 6.5z" fill="#C6FF4D"/><circle cx="20.5" cy="7.5" r="1.5" fill="#7DE39A"/></svg>',
       settings: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
       logout: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
       cart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>',
@@ -1399,6 +1559,59 @@
       return 'https://your-domain.com/';
     }
 
+    function isoDateOffset(daysOffset) {
+      const dt = new Date();
+      dt.setHours(0, 0, 0, 0);
+      dt.setDate(dt.getDate() + daysOffset);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createSeedMenu() {
+      return [
+        { id: 'M01', name: 'Crispy Lotus Stem', category: 'Starters', price: 290, description: 'Tossed in smoked chili-honey glaze with toasted sesame and scallions.', available: true, featured: true, ingredients: ['Cooking Oil', 'Spices'] },
+        { id: 'M02', name: 'Smoked Paneer Tikka', category: 'Starters', price: 340, description: 'Char-grilled cottage cheese skewers marinated in Kashmiri spice yogurt.', available: true, featured: true, ingredients: ['Paneer', 'Spices', 'Onions'] },
+        { id: 'M03', name: 'Garlic Butter Prawns', category: 'Starters', price: 460, description: 'Pan-seared tiger prawns finished with lemon herb butter and chili flakes.', available: true, featured: false, ingredients: ['Cooking Oil', 'Spices'] },
+        { id: 'M04', name: 'Herb Crusted Chicken', category: 'Main Course', price: 520, description: 'Roasted supreme served with garlic mash, charred greens, and jus.', available: true, featured: true, ingredients: ['Chicken', 'Potatoes', 'Cooking Oil'] },
+        { id: 'M05', name: 'Truffle Mushroom Risotto', category: 'Main Course', price: 480, description: 'Slow-cooked Arborio rice with wild mushrooms, parmesan, and truffle oil.', available: true, featured: false, ingredients: ['Rice', 'Cheese', 'Milk'] },
+        { id: 'M06', name: 'Butter Chicken', category: 'Indian', price: 440, description: 'Tandoori chicken simmered in velvety tomato-cashew butter gravy.', available: true, featured: true, ingredients: ['Chicken', 'Tomatoes', 'Spices', 'Cooking Oil'] },
+        { id: 'M07', name: 'Dal Makhani', category: 'Indian', price: 320, description: 'Slow-simmered black lentils finished with cultured butter and cream.', available: true, featured: false, ingredients: ['Tomatoes', 'Milk', 'Spices'] },
+        { id: 'M08', name: 'Garlic Butter Naan', category: 'Indian', price: 95, description: 'Tandoor-baked leavened flatbread brushed with roasted garlic butter.', available: true, featured: false, ingredients: ['Wheat Flour', 'Milk'] },
+        { id: 'M09', name: 'Hakka Chilli Noodles', category: 'Chinese', price: 280, description: 'Wok-tossed noodles with crisp bell peppers, soy glaze, and scallions.', available: true, featured: true, ingredients: ['Wheat Flour', 'Onions', 'Cooking Oil'] },
+        { id: 'M10', name: 'Kung Pao Tofu', category: 'Chinese', price: 330, description: 'Crispy tofu tossed with roasted peanuts, dried red chili, and ginger soy.', available: true, featured: false, ingredients: ['Onions', 'Cooking Oil', 'Spices'] },
+        { id: 'M11', name: 'Szechuan Fried Rice', category: 'Chinese', price: 295, description: 'Aromatic jasmine rice wok-fried with house chili oil and spring vegetables.', available: true, featured: false, ingredients: ['Rice', 'Onions', 'Cooking Oil'] },
+        { id: 'M12', name: 'Margherita Woodfire Pizza', category: 'Italian', price: 410, description: 'San Marzano tomato sauce, fior di latte mozzarella, and fresh basil.', available: true, featured: true, ingredients: ['Wheat Flour', 'Tomatoes', 'Cheese', 'Fresh Basil'] },
+        { id: 'M13', name: 'Penne Arrabbiata', category: 'Italian', price: 370, description: 'Al dente penne in spicy garlic tomato sauce topped with aged parmesan.', available: true, featured: false, ingredients: ['Wheat Flour', 'Tomatoes', 'Cheese', 'Spices'] },
+        { id: 'M14', name: 'Lime Basil Cooler', category: 'Beverages', price: 160, description: 'Cold-pressed lime, crushed sweet basil, sparkling soda, and sea salt.', available: true, featured: false, ingredients: ['Soft Drinks', 'Fresh Basil'] },
+        { id: 'M15', name: 'Cold Brew Tonic', category: 'Beverages', price: 210, description: '18-hour single-origin cold brew layered over crisp botanical tonic.', available: true, featured: false, ingredients: ['Soft Drinks'] },
+        { id: 'M16', name: 'Mango Mint Lassi', category: 'Beverages', price: 180, description: 'Thick churned yogurt blended with Alphonso mango and garden mint.', available: true, featured: false, ingredients: ['Milk'] },
+        { id: 'M17', name: 'Dark Chocolate Fondant', category: 'Desserts', price: 290, description: 'Warm molten 70% dark chocolate cake with vanilla bean gelato.', available: true, featured: false, ingredients: ['Wheat Flour', 'Milk'] },
+        { id: 'M18', name: 'Classic Tiramisu', category: 'Desserts', price: 310, description: 'Espresso-soaked savoiardi layered with whipped mascarpone and cocoa.', available: true, featured: false, ingredients: ['Milk', 'Cheese'] }
+      ];
+    }
+
+    function createSeedInventory() {
+      const updated = new Date().toISOString();
+      return [
+        // Deliberate analytical showcase covering ALL 7 stock classifications + wastage risk:
+        { id: 'I01', name: 'Rice',         qty: 100, unit: 'kg',     minStock: 15, targetCoverageDays: 7,  dailyConsumption: 5,   purchaseQty: 110, expiryDate: isoDateOffset(120), lastUpdated: updated }, // Overstocked (20d vs 7d)
+        { id: 'I02', name: 'Wheat Flour',  qty: 28,  unit: 'kg',     minStock: 12, targetCoverageDays: 7,  dailyConsumption: 4,   purchaseQty: 35,  expiryDate: isoDateOffset(28),  lastUpdated: updated }, // Healthy Stock
+        { id: 'I03', name: 'Cooking Oil',  qty: 0.5, unit: 'L',      minStock: 5,  targetCoverageDays: 7,  dailyConsumption: 1.8, purchaseQty: 15,  expiryDate: isoDateOffset(90),  lastUpdated: updated }, // Critical Stock (0.5 L!)
+        { id: 'I04', name: 'Potatoes',     qty: 22,  unit: 'kg',     minStock: 10, targetCoverageDays: 7,  dailyConsumption: 3,   purchaseQty: 25,  expiryDate: isoDateOffset(14),  lastUpdated: updated }, // Healthy Stock
+        { id: 'I05', name: 'Onions',       qty: 24,  unit: 'kg',     minStock: 10, targetCoverageDays: 7,  dailyConsumption: 3.4, purchaseQty: 30,  expiryDate: isoDateOffset(15),  lastUpdated: updated }, // Healthy Stock
+        { id: 'I06', name: 'Tomatoes',     qty: 34,  unit: 'kg',     minStock: 10, targetCoverageDays: 5,  dailyConsumption: 2.2, purchaseQty: 40,  expiryDate: isoDateOffset(4),   lastUpdated: updated }, // Overstocked + Potential Wastage Risk (perishable!)
+        { id: 'I07', name: 'Paneer',       qty: 2,   unit: 'kg',     minStock: 5,  targetCoverageDays: 5,  dailyConsumption: 2.0, purchaseQty: 10,  expiryDate: isoDateOffset(5),   lastUpdated: updated }, // Low Stock (2/5 kg -> restock ~3 kg)
+        { id: 'I08', name: 'Milk',         qty: 14,  unit: 'L',      minStock: 8,  targetCoverageDays: 4,  dailyConsumption: 3.5, purchaseQty: 16,  expiryDate: isoDateOffset(2),   lastUpdated: updated }, // Expiring Soon (+2 days)
+        { id: 'I09', name: 'Chicken',      qty: 18,  unit: 'kg',     minStock: 10, targetCoverageDays: 5,  dailyConsumption: 4.0, purchaseQty: 22,  expiryDate: isoDateOffset(6),   lastUpdated: updated }, // Healthy Stock
+        { id: 'I10', name: 'Cheese',       qty: 4,   unit: 'kg',     minStock: 6,  targetCoverageDays: 5,  dailyConsumption: 1.4, purchaseQty: 8,   expiryDate: isoDateOffset(-2),  lastUpdated: updated }, // Expired Product (-2 days passed!)
+        { id: 'I11', name: 'Spices',       qty: 6,   unit: 'kg',     minStock: 4,  targetCoverageDays: 10, dailyConsumption: 0.6, purchaseQty: 8,   expiryDate: isoDateOffset(180), lastUpdated: updated }, // Healthy Stock
+        { id: 'I12', name: 'Soft Drinks',  qty: 0,   unit: 'crates', minStock: 4,  targetCoverageDays: 7,  dailyConsumption: 1.2, purchaseQty: 8,   expiryDate: isoDateOffset(60),  lastUpdated: updated }  // Critical Stock (0 stock!)
+        // 'Fresh Basil' is intentionally absent from inventory while required by active menu items M12 & M14 -> Missing Product!
+      ];
+    }
+
     function createSeedState() {
       const now = Date.now();
       const minsAgo = (m) => new Date(now - m * 60000).toISOString();
@@ -1408,26 +1621,7 @@
         return dt.toISOString();
       };
 
-      const menu = [
-        { id: 'M01', name: 'Crispy Lotus Stem', category: 'Starters', price: 290, description: 'Tossed in smoked chili-honey glaze with toasted sesame and scallions.', available: true, featured: true },
-        { id: 'M02', name: 'Smoked Paneer Tikka', category: 'Starters', price: 340, description: 'Char-grilled cottage cheese skewers marinated in Kashmiri spice yogurt.', available: true, featured: true },
-        { id: 'M03', name: 'Garlic Butter Prawns', category: 'Starters', price: 460, description: 'Pan-seared tiger prawns finished with lemon herb butter and chili flakes.', available: true, featured: false },
-        { id: 'M04', name: 'Herb Crusted Chicken', category: 'Main Course', price: 520, description: 'Roasted supreme served with garlic mash, charred greens, and jus.', available: true, featured: true },
-        { id: 'M05', name: 'Truffle Mushroom Risotto', category: 'Main Course', price: 480, description: 'Slow-cooked Arborio rice with wild mushrooms, parmesan, and truffle oil.', available: true, featured: false },
-        { id: 'M06', name: 'Butter Chicken', category: 'Indian', price: 440, description: 'Tandoori chicken simmered in velvety tomato-cashew butter gravy.', available: true, featured: true },
-        { id: 'M07', name: 'Dal Makhani', category: 'Indian', price: 320, description: 'Slow-simmered black lentils finished with cultured butter and cream.', available: true, featured: false },
-        { id: 'M08', name: 'Garlic Butter Naan', category: 'Indian', price: 95, description: 'Tandoor-baked leavened flatbread brushed with roasted garlic butter.', available: true, featured: false },
-        { id: 'M09', name: 'Hakka Chilli Noodles', category: 'Chinese', price: 280, description: 'Wok-tossed noodles with crisp bell peppers, soy glaze, and scallions.', available: true, featured: true },
-        { id: 'M10', name: 'Kung Pao Tofu', category: 'Chinese', price: 330, description: 'Crispy tofu tossed with roasted peanuts, dried red chili, and ginger soy.', available: true, featured: false },
-        { id: 'M11', name: 'Szechuan Fried Rice', category: 'Chinese', price: 295, description: 'Aromatic jasmine rice wok-fried with house chili oil and spring vegetables.', available: true, featured: false },
-        { id: 'M12', name: 'Margherita Woodfire Pizza', category: 'Italian', price: 410, description: 'San Marzano tomato sauce, fior di latte mozzarella, and fresh basil.', available: true, featured: true },
-        { id: 'M13', name: 'Penne Arrabbiata', category: 'Italian', price: 370, description: 'Al dente penne in spicy garlic tomato sauce topped with aged parmesan.', available: true, featured: false },
-        { id: 'M14', name: 'Lime Basil Cooler', category: 'Beverages', price: 160, description: 'Cold-pressed lime, crushed sweet basil, sparkling soda, and sea salt.', available: true, featured: false },
-        { id: 'M15', name: 'Cold Brew Tonic', category: 'Beverages', price: 210, description: '18-hour single-origin cold brew layered over crisp botanical tonic.', available: true, featured: false },
-        { id: 'M16', name: 'Mango Mint Lassi', category: 'Beverages', price: 180, description: 'Thick churned yogurt blended with Alphonso mango and garden mint.', available: true, featured: false },
-        { id: 'M17', name: 'Dark Chocolate Fondant', category: 'Desserts', price: 290, description: 'Warm molten 70% dark chocolate cake with vanilla bean gelato.', available: true, featured: false },
-        { id: 'M18', name: 'Classic Tiramisu', category: 'Desserts', price: 310, description: 'Espresso-soaked savoiardi layered with whipped mascarpone and cocoa.', available: true, featured: false }
-      ];
+      const menu = createSeedMenu();
 
       const tables = Array.from({ length: 20 }, (_, i) => {
         const id = 'T' + String(i + 1).padStart(2, '0');
@@ -1477,20 +1671,7 @@
         makeOrder('RX-1000', 'Tanvi Sen', '', 'T10', [['M13', 1], ['M15', 1]], 'Cancelled', daysAgo(6, 17), 'Guest changed table')
       ];
 
-      const inventory = [
-        { id: 'I01', name: 'Rice', qty: 42, unit: 'kg', minStock: 15 },
-        { id: 'I02', name: 'Wheat Flour', qty: 28, unit: 'kg', minStock: 12 },
-        { id: 'I03', name: 'Cooking Oil', qty: 9, unit: 'L', minStock: 12 },
-        { id: 'I04', name: 'Potatoes', qty: 35, unit: 'kg', minStock: 10 },
-        { id: 'I05', name: 'Onions', qty: 24, unit: 'kg', minStock: 10 },
-        { id: 'I06', name: 'Tomatoes', qty: 7, unit: 'kg', minStock: 12 },
-        { id: 'I07', name: 'Paneer', qty: 5, unit: 'kg', minStock: 8 },
-        { id: 'I08', name: 'Milk', qty: 18, unit: 'L', minStock: 10 },
-        { id: 'I09', name: 'Chicken', qty: 22, unit: 'kg', minStock: 10 },
-        { id: 'I10', name: 'Cheese', qty: 4, unit: 'kg', minStock: 6 },
-        { id: 'I11', name: 'Spices', qty: 6, unit: 'kg', minStock: 5 },
-        { id: 'I12', name: 'Soft Drinks', qty: 0, unit: 'crates', minStock: 4 }
-      ];
+      const inventory = createSeedInventory();
 
       return {
         profile: {
@@ -1513,10 +1694,42 @@
         notifications: [
           { id: 'N-1', message: 'New Order — Table T01', detail: 'RX-1012 · Kavya Nair', time: minsAgo(4), read: false, orderId: 'RX-1012' },
           { id: 'N-2', message: 'New Order — Table T04', detail: 'RX-1011 · Siddharth Rao', time: minsAgo(9), read: false, orderId: 'RX-1011' },
-          { id: 'N-3', message: 'Low Stock Alert — Soft Drinks', detail: '0 crates remaining (min 4)', time: minsAgo(35), read: true, orderId: null }
+          { id: 'N-3', message: 'Critical Stock Alert — Soft Drinks', detail: '0 crates remaining (min 4)', time: minsAgo(35), read: true, orderId: null }
         ],
+        aiMeta: { readKeys: [], dismissedKeys: [], lastSynced: new Date().toISOString() },
         nextOrderSeq: 1013
       };
+    }
+
+    function migrateStateForAi(parsed) {
+      const seedMenu = createSeedMenu();
+      const seedInv = createSeedInventory();
+      let changed = false;
+
+      if (Array.isArray(parsed.menu)) {
+        parsed.menu.forEach(m => {
+          if (!Array.isArray(m.ingredients)) {
+            const match = seedMenu.find(sm => sm.id === m.id || sm.name === m.name);
+            m.ingredients = match ? [...match.ingredients] : [];
+            changed = true;
+          }
+        });
+      }
+      if (Array.isArray(parsed.inventory)) {
+        parsed.inventory.forEach(it => {
+          const match = seedInv.find(si => si.id === it.id || si.name.toLowerCase() === String(it.name).toLowerCase());
+          if (typeof it.targetCoverageDays !== 'number') { it.targetCoverageDays = match ? match.targetCoverageDays : 7; changed = true; }
+          if (typeof it.dailyConsumption !== 'number') { it.dailyConsumption = match ? match.dailyConsumption : Math.max(0.5, Number(it.minStock || 2) / 3); changed = true; }
+          if (typeof it.purchaseQty !== 'number') { it.purchaseQty = match ? match.purchaseQty : Math.max(Number(it.qty || 0), Number(it.minStock || 2) * 2); changed = true; }
+          if (!it.expiryDate) { it.expiryDate = match ? match.expiryDate : isoDateOffset(30); changed = true; }
+          if (!it.lastUpdated) { it.lastUpdated = new Date().toISOString(); changed = true; }
+        });
+      }
+      if (!parsed.aiMeta || !Array.isArray(parsed.aiMeta.readKeys) || !Array.isArray(parsed.aiMeta.dismissedKeys)) {
+        parsed.aiMeta = { readKeys: [], dismissedKeys: [], lastSynced: new Date().toISOString() };
+        changed = true;
+      }
+      return changed;
     }
 
     function loadState() {
@@ -1525,6 +1738,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.menu && parsed.tables && parsed.tables.length === 20 && parsed.inventory && parsed.orders && parsed.profile) {
+            if (migrateStateForAi(parsed)) saveState(parsed);
             return parsed;
           }
         }
@@ -1562,8 +1776,11 @@
       erpMenuAvail: 'All',
       invSearch: '',
       invFilter: 'All',
+      aiInvFilter: 'All',
+      aiNotifFilter: 'All',
+      aiPanelOpen: false,
       aiChat: [
-        { role: 'bot', text: 'Welcome to Demo AI Insights. I analyze your current RESTOX LocalStorage data using local JavaScript rules — no external AI model or API is connected. Pick a quick question below or type a keyword!' }
+        { role: 'bot', text: 'Welcome to RESTOX AI — Demo Intelligence. I analyse your live LocalStorage inventory, menu mappings, and order history using JavaScript rules (no external AI API connected). Ask a question below or pick a quick prompt!' }
       ],
       lastConfirmation: null
     };
@@ -1768,6 +1985,530 @@
     }
 
     /* ============================================================
+       7B. RESTOX AI — DEMO INTELLIGENCE ENGINE (Local JS Rules)
+       ============================================================ */
+    const AI_STATUS_META = {
+      'Expired Product': { cls: 'rx-ai-status-expired', severity: 'critical', order: 1 },
+      'Missing Product': { cls: 'rx-ai-status-missing', severity: 'critical', order: 2 },
+      'Critical Stock':  { cls: 'rx-ai-status-critical', severity: 'critical', order: 3 },
+      'Expiring Soon':   { cls: 'rx-ai-status-expiring', severity: 'high', order: 4 },
+      'Low Stock':       { cls: 'rx-ai-status-low', severity: 'high', order: 5 },
+      'Overstocked':     { cls: 'rx-ai-status-overstock', severity: 'medium', order: 6 },
+      'Healthy Stock':   { cls: 'rx-ai-status-healthy', severity: 'info', order: 7 }
+    };
+
+    const AI_SUGGESTED_QUESTIONS = [
+      'Analyse my restaurant performance.',
+      'Which products are running low?',
+      'Which products are overstocked?',
+      'Are any products missing?',
+      'Are any products expired or near expiry?',
+      'What should I restock today?',
+      'Show me potential food wastage.',
+      'Which dishes are selling the most?'
+    ];
+
+    function daysUntilDate(dateStr) {
+      if (!dateStr) return 999;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      if (Number.isNaN(target.getTime())) return 999;
+      return Math.round((target.getTime() - today.getTime()) / 86400000);
+    }
+
+    function fmtShortDate(dateStr) {
+      if (!dateStr) return '—';
+      const target = new Date(dateStr + 'T00:00:00');
+      if (Number.isNaN(target.getTime())) return dateStr;
+      return target.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function aiStatusBadge(status) {
+      const m = AI_STATUS_META[status] || AI_STATUS_META['Healthy Stock'];
+      return `<span class="rx-badge ${m.cls}"><span class="rx-badge-dot"></span>${escapeHtml(status)}</span>`;
+    }
+
+    function formatQty(num) {
+      const n = Number(num) || 0;
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function runRestoxAiAnalysis() {
+      const base = computeAnalytics();
+      if (!state.aiMeta) state.aiMeta = { readKeys: [], dismissedKeys: [], lastSynced: new Date().toISOString() };
+      const readSet = new Set(state.aiMeta.readKeys || []);
+      const dismissedSet = new Set(state.aiMeta.dismissedKeys || []);
+
+      // Build ingredient -> active menu dishes map
+      const activeMenu = state.menu.filter(m => m.available);
+      const ingredientDishMap = {};
+      activeMenu.forEach(m => {
+        (m.ingredients || []).forEach(ing => {
+          const k = String(ing).trim().toLowerCase();
+          if (!k) return;
+          if (!ingredientDishMap[k]) ingredientDishMap[k] = { label: String(ing).trim(), dishes: [] };
+          ingredientDishMap[k].dishes.push(m);
+        });
+      });
+
+      const invNamesLower = new Set(state.inventory.map(it => String(it.name).trim().toLowerCase()));
+      const analyzed = [];
+      const detectedIssues = [];
+
+      // 1. Analyze every inventory item
+      state.inventory.forEach(it => {
+        const qty = Number(it.qty) || 0;
+        const minStock = Number(it.minStock) || 0;
+        const targetDays = Math.max(1, Number(it.targetCoverageDays) || 7);
+        const daily = Math.max(0.1, Number(it.dailyConsumption) || 0.5);
+        const purchaseQty = Number(it.purchaseQty) || Math.max(qty, minStock * 2);
+        const daysToExpiry = daysUntilDate(it.expiryDate);
+        const coverageDays = Number((qty / daily).toFixed(1));
+        const usedInDishes = (ingredientDishMap[String(it.name).trim().toLowerCase()]?.dishes || []).map(d => d.name);
+
+        const targetQty = Math.ceil(daily * targetDays);
+        const shortfallToMin = Math.max(0, Number((minStock - qty).toFixed(1)));
+        const recommendedRestock = Math.max(shortfallToMin, Math.max(0, Math.ceil(targetQty - qty)));
+
+        // Wastage risk (demo rule: high coverage perishable or stock exceeding what can be consumed before expiry)
+        let wastageRisk = false;
+        let wastageRiskQty = 0;
+        let wastageReason = '';
+        if (daysToExpiry < 0 && qty > 0) {
+          wastageRisk = true;
+          wastageRiskQty = qty;
+          wastageReason = `${formatQty(qty)} ${it.unit} has passed its expiry date (${fmtShortDate(it.expiryDate)}) and must be safely disposed.`;
+        } else if (daysToExpiry >= 0 && daysToExpiry <= 10 && qty > daily * Math.max(1, daysToExpiry) * 1.15) {
+          wastageRisk = true;
+          wastageRiskQty = Number((qty - daily * Math.max(1, daysToExpiry)).toFixed(1));
+          wastageReason = `High stock (${formatQty(qty)} ${it.unit}, ${coverageDays} days coverage) vs ${daysToExpiry} day(s) until expiry at ${formatQty(daily)} ${it.unit}/day usage.`;
+        } else if (coverageDays > targetDays * 1.6 && purchaseQty > daily * targetDays * 1.5 && daysToExpiry <= 14) {
+          wastageRisk = true;
+          wastageRiskQty = Number((qty - daily * targetDays).toFixed(1));
+          wastageReason = `Perishable stock purchased (${formatQty(purchaseQty)} ${it.unit}) significantly exceeds ${targetDays}-day target demand.`;
+        }
+
+        // Primary classification (safety-first priority)
+        let status = 'Healthy Stock';
+        let issueText = 'Stock and expiry levels are within healthy target range.';
+        let recAction = 'Continue standard purchasing cadence.';
+        let explanation = `${formatQty(qty)} ${it.unit} provides ~${coverageDays} day(s) of coverage vs ${targetDays}-day target.`;
+        let secondaryAlerts = [];
+
+        if (daysToExpiry < 0) {
+          status = 'Expired Product';
+          issueText = `Expired ${Math.abs(daysToExpiry)} day(s) ago (${fmtShortDate(it.expiryDate)}).`;
+          recAction = 'Remove from usable inventory immediately and verify safe disposal. Never use expired products.';
+          explanation = `Expiry date (${fmtShortDate(it.expiryDate)}) has passed. ${qty > 0 ? `Still showing ${formatQty(qty)} ${it.unit} in stock.` : ''}`;
+          if (qty < minStock) secondaryAlerts.push(`Also below min stock (${formatQty(qty)}/${formatQty(minStock)} ${it.unit}) — replenish fresh batch after disposal.`);
+        } else if (qty <= 0) {
+          status = 'Critical Stock';
+          issueText = `Zero available stock (${formatQty(qty)} ${it.unit} of ${formatQty(minStock)} min).`;
+          recAction = `Immediate purchase required: restock at least ${recommendedRestock} ${it.unit}.`;
+          explanation = usedInDishes.length
+            ? `Out of stock and required by ${usedInDishes.length} active menu item(s): ${usedInDishes.join(', ')}.`
+            : `Stock is completely exhausted below minimum threshold (${formatQty(minStock)} ${it.unit}).`;
+        } else if (qty <= minStock * 0.25 || (qty < 1 && minStock >= 4)) {
+          status = 'Critical Stock';
+          issueText = `Almost exhausted: ${formatQty(qty)} ${it.unit} remaining (min ${formatQty(minStock)} ${it.unit}).`;
+          recAction = `Prioritise immediate restock of approximately ${recommendedRestock} ${it.unit}.`;
+          explanation = `Only ~${coverageDays} day(s) of stock left at ${formatQty(daily)} ${it.unit}/day usage.`;
+        } else if (daysToExpiry >= 0 && daysToExpiry <= 3) {
+          status = 'Expiring Soon';
+          issueText = `Approaching expiry in ${daysToExpiry === 0 ? 'less than 1 day' : daysToExpiry + ' day(s)'} (${fmtShortDate(it.expiryDate)}).`;
+          recAction = 'Prioritise safe use before expiration and avoid ordering extra until cleared.';
+          explanation = `Current batch expires on ${fmtShortDate(it.expiryDate)} while holding ${formatQty(qty)} ${it.unit}.`;
+          if (qty < minStock) secondaryAlerts.push(`Below min stock (${formatQty(qty)}/${formatQty(minStock)} ${it.unit}).`);
+        } else if (qty < minStock) {
+          status = 'Low Stock';
+          issueText = `Below minimum threshold (${formatQty(qty)}/${formatQty(minStock)} ${it.unit}).`;
+          recAction = `Restock approximately ${Math.max(shortfallToMin, 1)} ${it.unit} (or ${recommendedRestock} ${it.unit} for ${targetDays}-day coverage).`;
+          explanation = `Projected to cover only ~${coverageDays} day(s) vs ${targetDays}-day target.`;
+        } else if (coverageDays > targetDays * 1.6) {
+          status = 'Overstocked';
+          issueText = `${coverageDays} days coverage vs ${targetDays}-day target (${formatQty(qty)} ${it.unit}).`;
+          recAction = `Reduce next purchase quantity — hold orders until stock nears ${Math.ceil(daily * targetDays)} ${it.unit}.`;
+          explanation = `At ${formatQty(daily)} ${it.unit}/day consumption, current stock exceeds target coverage by ${(coverageDays - targetDays).toFixed(1)} days.`;
+        }
+
+        const record = {
+          id: it.id,
+          name: it.name,
+          qty,
+          unit: it.unit,
+          minStock,
+          targetCoverageDays: targetDays,
+          dailyConsumption: daily,
+          purchaseQty,
+          expiryDate: it.expiryDate,
+          daysToExpiry,
+          coverageDays,
+          shortfallToMin,
+          recommendedRestock,
+          usedInDishes,
+          wastageRisk,
+          wastageRiskQty,
+          wastageReason,
+          status,
+          statusCls: AI_STATUS_META[status].cls,
+          severity: AI_STATUS_META[status].severity,
+          issueText,
+          recAction,
+          explanation,
+          secondaryAlerts,
+          isMissing: false,
+          lastUpdated: it.lastUpdated || new Date().toISOString()
+        };
+        analyzed.push(record);
+
+        if (status !== 'Healthy Stock') {
+          const typeMap = {
+            'Expired Product': 'Expired Product Alert',
+            'Critical Stock': 'Critical Stock Alert',
+            'Expiring Soon': 'Expiry Alert',
+            'Low Stock': 'Low Stock Alert',
+            'Overstocked': 'Overstock Alert'
+          };
+          detectedIssues.push({
+            key: `${status.toLowerCase().replace(/\s+/g, '-')}:${it.id}:${Math.round(qty * 10)}:${it.expiryDate || ''}`,
+            type: typeMap[status] || status,
+            title: `${typeMap[status] || status}: ${it.name}`,
+            target: it.name,
+            issue: issueText,
+            action: recAction,
+            explanation,
+            severity: AI_STATUS_META[status].severity,
+            detectedAt: it.lastUpdated || new Date().toISOString(),
+            productId: it.id,
+            isMissing: false
+          });
+        }
+        if (wastageRisk && status !== 'Expired Product') {
+          detectedIssues.push({
+            key: `wastage:${it.id}:${Math.round(qty * 10)}:${it.expiryDate || ''}`,
+            type: 'Potential Wastage Alert',
+            title: `Potential Wastage Risk: ${it.name}`,
+            target: it.name,
+            issue: wastageReason,
+            action: `Adjust future purchasing and monitor daily ${it.name.toLowerCase()} usage (est. ${formatQty(wastageRiskQty)} ${it.unit} excess risk).`,
+            explanation: `Estimated from demo expiry (${fmtShortDate(it.expiryDate)}), stock (${formatQty(qty)} ${it.unit}), and daily usage (${formatQty(daily)} ${it.unit}/day).`,
+            severity: 'high',
+            detectedAt: it.lastUpdated || new Date().toISOString(),
+            productId: it.id,
+            isMissing: false
+          });
+        }
+      });
+
+      // 2. Detect Missing Products (required by active menu, absent from inventory)
+      const missingItems = [];
+      Object.values(ingredientDishMap).forEach(entry => {
+        const keyLower = entry.label.toLowerCase();
+        if (!invNamesLower.has(keyLower)) {
+          const dishNames = entry.dishes.map(d => d.name);
+          const mRec = {
+            id: 'MISS-' + keyLower.replace(/[^a-z0-9]+/g, '-'),
+            name: entry.label,
+            qty: 0,
+            unit: 'unit',
+            minStock: 2,
+            targetCoverageDays: 5,
+            dailyConsumption: 0.5,
+            purchaseQty: 0,
+            expiryDate: null,
+            daysToExpiry: 999,
+            coverageDays: 0,
+            shortfallToMin: 2,
+            recommendedRestock: 3,
+            usedInDishes: dishNames,
+            wastageRisk: false,
+            wastageRiskQty: 0,
+            wastageReason: '',
+            status: 'Missing Product',
+            statusCls: AI_STATUS_META['Missing Product'].cls,
+            severity: 'critical',
+            issueText: `Required by ${dishNames.length} active menu item(s) but missing from inventory.`,
+            recAction: `Add "${entry.label}" to inventory with quantity, min stock, and expiry date.`,
+            explanation: `Active dishes referencing ${entry.label}: ${dishNames.join(', ')}.`,
+            secondaryAlerts: [],
+            isMissing: true,
+            lastUpdated: new Date().toISOString()
+          };
+          missingItems.push(mRec);
+          analyzed.push(mRec);
+          detectedIssues.push({
+            key: `missing:${keyLower}:${dishNames.length}`,
+            type: 'Missing Ingredient Alert',
+            title: `Missing Ingredient Alert: ${entry.label}`,
+            target: entry.label,
+            issue: `${entry.label} is required for active menu item(s) (${dishNames.join(', ')}) but is not in inventory.`,
+            action: `Add ${entry.label} to inventory or mark dependent dishes temporarily unavailable.`,
+            explanation: `Detected via ingredient-to-menu mapping rules.`,
+            severity: 'critical',
+            detectedAt: new Date().toISOString(),
+            productId: mRec.id,
+            isMissing: true
+          });
+        }
+      });
+
+      // Sort analyzed rows by urgency
+      analyzed.sort((a, b) => (AI_STATUS_META[a.status]?.order || 9) - (AI_STATUS_META[b.status]?.order || 9) || a.name.localeCompare(b.name));
+
+      // 3. Sales & Order Intelligence
+      const validOrders = state.orders.filter(o => o.status !== 'Cancelled');
+      const peakBuckets = [
+        { label: 'Lunch (12–15)', min: 12, max: 15, orders: 0, revenue: 0 },
+        { label: 'Afternoon (15–18)', min: 15, max: 18, orders: 0, revenue: 0 },
+        { label: 'Dinner (18–21)', min: 18, max: 21, orders: 0, revenue: 0 },
+        { label: 'Late (21–24)', min: 21, max: 24, orders: 0, revenue: 0 },
+        { label: 'Off-Peak (0–12)', min: 0, max: 12, orders: 0, revenue: 0 }
+      ];
+      validOrders.forEach(o => {
+        const h = new Date(o.createdAt).getHours();
+        const b = peakBuckets.find(x => h >= x.min && h < x.max) || peakBuckets[2];
+        b.orders += 1;
+        b.revenue += Number(o.total || 0);
+      });
+      const topPeak = [...peakBuckets].sort((a, b) => b.orders - a.orders || b.revenue - a.revenue)[0];
+
+      // Frequently ordered combinations (pairs)
+      const pairCounts = {};
+      validOrders.forEach(o => {
+        const names = [...new Set(o.items.map(it => it.name))].sort();
+        for (let i = 0; i < names.length; i++) {
+          for (let j = i + 1; j < names.length; j++) {
+            const pk = `${names[i]} + ${names[j]}`;
+            pairCounts[pk] = (pairCounts[pk] || 0) + 1;
+          }
+        }
+      });
+      const combos = Object.entries(pairCounts)
+        .map(([pair, count]) => ({ pair, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+      // Recent 3 days vs previous 4 days revenue comparison
+      const recentRev = base.days.slice(-3).reduce((s, d) => s + d.revenue, 0);
+      const earlierRev = base.days.slice(0, 4).reduce((s, d) => s + d.revenue, 0);
+
+      // Least-selling dishes
+      const leastSelling = [...base.rankedDishes].sort((a, b) => a.qty - b.qty || a.revenue - b.revenue).slice(0, 4);
+
+      // Demand-linked ingredient risk warnings
+      const topDish = base.bestSelling[0];
+      const restockFromDemand = [];
+      base.bestSelling.slice(0, 3).forEach(d => {
+        const menuObj = state.menu.find(m => m.id === d.id);
+        if (!menuObj) return;
+        (menuObj.ingredients || []).forEach(ing => {
+          const rec = analyzed.find(x => x.name.toLowerCase() === String(ing).toLowerCase());
+          if (rec && ['Critical Stock', 'Low Stock', 'Missing Product', 'Expired Product'].includes(rec.status)) {
+            restockFromDemand.push({ dish: d.name, sold: d.qty, ingredient: rec.name, status: rec.status, qty: rec.qty, unit: rec.unit });
+          }
+        });
+      });
+
+      if (topDish) {
+        const topDishAlerts = restockFromDemand.filter(r => r.dish === topDish.name);
+        detectedIssues.push({
+          key: `sales-top:${topDish.id}:${topDish.qty}`,
+          type: 'Sales Opportunity',
+          title: `Top Seller: ${topDish.name}`,
+          target: topDish.name,
+          issue: `${topDish.name} leads with ${topDish.qty} sold (${fmtMoney(topDish.revenue)} revenue).${topDishAlerts.length ? ` Linked ingredient warning: ${topDishAlerts.map(x => `${x.ingredient} (${x.status})`).join(', ')}.` : ''}`,
+          action: topDishAlerts.length
+            ? `Protect top-seller availability by resolving ${topDishAlerts.map(x => x.ingredient).join(', ')} stock.`
+            : `Maintain steady ingredients and consider featuring ${topDish.name} combos.`,
+          explanation: 'Computed from all non-cancelled demo orders.',
+          severity: topDishAlerts.length ? 'high' : 'info',
+          detectedAt: new Date().toISOString(),
+          productId: null,
+          isMissing: false
+        });
+      }
+
+      if (base.pendingOrders > 0) {
+        detectedIssues.push({
+          key: `perf:pending:${base.pendingOrders}`,
+          type: 'Performance Insight',
+          title: `${base.pendingOrders} Pending Order(s) in Queue`,
+          target: 'Kitchen Queue',
+          issue: `${base.pendingOrders} order(s) await kitchen acceptance (${base.activeOrders} active).`,
+          action: 'Open Kitchen Display System to accept and keep peak service flowing.',
+          explanation: `Peak window is currently ${topPeak.label} with ${topPeak.orders} order(s).`,
+          severity: base.pendingOrders >= 3 ? 'high' : 'info',
+          detectedAt: new Date().toISOString(),
+          productId: null,
+          isMissing: false
+        });
+      }
+
+      // Counts
+      const counts = {
+        total: analyzed.length,
+        healthy: analyzed.filter(x => x.status === 'Healthy Stock').length,
+        low: analyzed.filter(x => x.status === 'Low Stock').length,
+        critical: analyzed.filter(x => x.status === 'Critical Stock').length,
+        overstocked: analyzed.filter(x => x.status === 'Overstocked').length,
+        missing: analyzed.filter(x => x.status === 'Missing Product').length,
+        expiring: analyzed.filter(x => x.status === 'Expiring Soon').length,
+        expired: analyzed.filter(x => x.status === 'Expired Product').length,
+        wastage: analyzed.filter(x => x.wastageRisk).length
+      };
+
+      // Health scores
+      const rawInvScore = 100
+        - counts.expired * 16
+        - counts.critical * 13
+        - counts.missing * 11
+        - counts.low * 7
+        - counts.expiring * 6
+        - counts.overstocked * 4;
+      const inventoryHealth = Math.max(12, Math.min(100, Math.round(rawInvScore)));
+
+      const totalStockNeeded = Math.max(1, analyzed.length);
+      const availableOk = analyzed.filter(x => !['Missing Product', 'Expired Product'].includes(x.status) && x.qty > 0).length;
+      const stockAvailability = Math.round((availableOk / totalStockNeeded) * 100);
+
+      const cancelRate = base.totalOrders ? base.cancelledOrders / base.totalOrders : 0;
+      const fulfillmentScore = Math.max(20, Math.min(100, Math.round((1 - cancelRate) * 92 + (base.completedOrders > 0 ? 8 : 0))));
+      const tableScore = Math.min(100, Math.round(55 + ((20 - base.tableCounts.Available) / 20) * 45));
+      const salesScore = Math.min(100, Math.round(base.totalOrders > 0 ? 65 + Math.min(35, base.totalOrders * 2.5) : 30));
+      const restaurantHealth = Math.max(15, Math.min(100, Math.round(inventoryHealth * 0.45 + fulfillmentScore * 0.25 + tableScore * 0.15 + salesScore * 0.15)));
+
+      // Dynamic natural-language summary
+      const summaryParts = [];
+      if (inventoryHealth >= 75) summaryParts.push(`Your restaurant's overall inventory is relatively healthy (${inventoryHealth}/100).`);
+      else if (inventoryHealth >= 45) summaryParts.push(`Your inventory needs attention (${inventoryHealth}/100 health score) with several actionable risks detected.`);
+      else summaryParts.push(`Your inventory health is currently at risk (${inventoryHealth}/100) due to expired, critical, or missing ingredients.`);
+
+      const expiredNames = analyzed.filter(x => x.status === 'Expired Product').map(x => x.name);
+      const criticalNames = analyzed.filter(x => x.status === 'Critical Stock').map(x => x.name);
+      const lowNames = analyzed.filter(x => x.status === 'Low Stock').map(x => x.name);
+      const missingNames = analyzed.filter(x => x.status === 'Missing Product').map(x => x.name);
+      const expiringNames = analyzed.filter(x => x.status === 'Expiring Soon').map(x => x.name);
+      const overNames = analyzed.filter(x => x.status === 'Overstocked').map(x => x.name);
+
+      if (expiredNames.length) summaryParts.push(`${expiredNames.join(', ')} ha${expiredNames.length > 1 ? 've' : 's'} passed expiry and must be removed from usable stock immediately.`);
+      if (criticalNames.length) summaryParts.push(`${criticalNames.join(', ')} ${criticalNames.length > 1 ? 'are' : 'is'} critically low or exhausted.`);
+      if (lowNames.length) summaryParts.push(`${lowNames.join(', ')} ${lowNames.length > 1 ? 'are' : 'is'} below minimum stock thresholds.`);
+      if (missingNames.length) summaryParts.push(`${missingNames.join(', ')} ${missingNames.length > 1 ? 'are' : 'is'} required by active menu items but missing from inventory.`);
+      if (expiringNames.length) summaryParts.push(`${expiringNames.join(', ')} ${expiringNames.length > 1 ? 'are' : 'is'} approaching expiry — prioritise safe use.`);
+      if (overNames.length) summaryParts.push(`${overNames.join(', ')} appear${overNames.length > 1 ? '' : 's'} overstocked compared to recent consumption; consider reducing the next purchase.`);
+      if (topDish) summaryParts.push(`${topDish.name} is your top-selling dish (${topDish.qty} sold, ${fmtMoney(topDish.revenue)}).`);
+
+      const summaryText = summaryParts.join(' ');
+
+      // Build Notifications with persisted read/dismiss state (deduped by deterministic key)
+      const notifications = detectedIssues
+        .filter(n => !dismissedSet.has(n.key))
+        .map(n => ({ ...n, read: readSet.has(n.key) }));
+
+      const sevRank = { critical: 1, high: 2, medium: 3, info: 4 };
+      notifications.sort((a, b) => (a.read - b.read) || (sevRank[a.severity] - sevRank[b.severity]));
+      const unreadCount = notifications.filter(n => !n.read).length;
+
+      // Recommendations list
+      const recommendations = [];
+      analyzed.filter(x => x.status !== 'Healthy Stock').forEach(x => {
+        recommendations.push({
+          situation: x.status,
+          badgeCls: x.statusCls,
+          target: x.name,
+          action: x.recAction,
+          reason: x.explanation,
+          severity: x.severity,
+          productId: x.id
+        });
+      });
+      if (topDish) {
+        recommendations.push({
+          situation: 'High-Selling Dish',
+          badgeCls: 'badge-lime',
+          target: topDish.name,
+          action: 'Maintain sufficient linked ingredients to prevent stockouts.',
+          reason: `Top seller with ${topDish.qty} units sold (${fmtMoney(topDish.revenue)} revenue).`,
+          severity: 'info',
+          productId: null
+        });
+      }
+      const lowDish = leastSelling[0];
+      if (lowDish) {
+        recommendations.push({
+          situation: 'Low-Selling Dish',
+          badgeCls: 'badge-neutral',
+          target: lowDish.name,
+          action: 'Review demand, pricing, or menu placement / bundling.',
+          reason: `Only ${lowDish.qty} unit(s) sold in current demo order history.`,
+          severity: 'info',
+          productId: null
+        });
+      }
+
+      return {
+        items: analyzed,
+        missingItems,
+        counts,
+        scores: { restaurantHealth, inventoryHealth, stockAvailability, fulfillmentScore, tableScore, salesScore },
+        summaryText,
+        sales: {
+          ...base,
+          leastSelling,
+          peakBuckets,
+          topPeak,
+          combos,
+          recentRev,
+          earlierRev,
+          restockFromDemand
+        },
+        recommendations,
+        notifications,
+        unreadCount
+      };
+    }
+
+    function openAiProductModal(productId) {
+      const ai = runRestoxAiAnalysis();
+      const item = ai.items.find(x => x.id === productId);
+      if (!item) return;
+      showModal(`
+        <div class="modal-header">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h5 class="modal-title fw-bold mb-0">${escapeHtml(item.name)}</h5>
+              ${aiStatusBadge(item.status)}
+            </div>
+            <div class="rx-muted small">RESTOX AI — Demo Intelligence · Traceable Rule Breakdown</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">
+          <div class="row g-2 mb-3">
+            <div class="col-6 col-sm-3"><div class="rx-elevated p-2 text-center"><div class="rx-muted" style="font-size:0.7rem;">AVAILABLE</div><div class="fw-bold fs-6">${formatQty(item.qty)} ${escapeHtml(item.unit)}</div></div></div>
+            <div class="col-6 col-sm-3"><div class="rx-elevated p-2 text-center"><div class="rx-muted" style="font-size:0.7rem;">MIN STOCK</div><div class="fw-bold fs-6">${formatQty(item.minStock)} ${escapeHtml(item.unit)}</div></div></div>
+            <div class="col-6 col-sm-3"><div class="rx-elevated p-2 text-center"><div class="rx-muted" style="font-size:0.7rem;">DAILY USE</div><div class="fw-bold fs-6">${formatQty(item.dailyConsumption)} ${escapeHtml(item.unit)}</div></div></div>
+            <div class="col-6 col-sm-3"><div class="rx-elevated p-2 text-center"><div class="rx-muted" style="font-size:0.7rem;">COVERAGE</div><div class="fw-bold fs-6">${item.coverageDays}d <span class="rx-muted fw-normal">/ ${item.targetCoverageDays}d</span></div></div></div>
+          </div>
+          <div class="rx-elevated p-3 mb-3">
+            <div class="mb-2"><strong class="text-white">Expiry Date:</strong> ${item.expiryDate ? `${fmtShortDate(item.expiryDate)} (${item.daysToExpiry < 0 ? `expired ${Math.abs(item.daysToExpiry)}d ago` : `in ${item.daysToExpiry}d`})` : 'Not in inventory'}</div>
+            <div class="mb-2"><strong class="text-white">Detected Issue:</strong> ${escapeHtml(item.issueText)}</div>
+            <div class="mb-2"><strong class="rx-accent">Recommended Action:</strong> ${escapeHtml(item.recAction)}</div>
+            <div class="rx-muted"><strong>Why:</strong> ${escapeHtml(item.explanation)}</div>
+            ${item.wastageRisk ? `<div class="mt-2 pt-2 border-top" style="border-color:var(--rx-border) !important;color:var(--rx-warning);"><strong>Wastage Risk:</strong> ${escapeHtml(item.wastageReason)}</div>` : ''}
+          </div>
+          <div class="mb-2"><strong class="text-white">Used in Active Menu Dishes:</strong> ${item.usedInDishes.length ? item.usedInDishes.map(d => `<span class="rx-badge badge-neutral me-1 mt-1">${escapeHtml(d)}</span>`).join('') : '<span class="rx-muted">None mapped</span>'}</div>
+          <div class="rx-muted mt-3" style="font-size:0.76rem;">Manager approval required: RESTOX AI never modifies stock quantities, deletes products, or places purchase orders automatically.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-rx-outline btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-rx btn-sm" data-action="open-inventory-from-ai">Open Inventory</button>
+        </div>
+      `);
+    }
+
+    /* ============================================================
        8. ROUTING & ROLE GUARD
        ============================================================ */
     function canAccessErpPage(page) {
@@ -1830,6 +2571,7 @@
     function renderPublicNavbar() {
       const { qty } = getCartCounts();
       const loggedIn = Boolean(state.session);
+      const aiUnread = runRestoxAiAnalysis().unreadCount;
       return `
         <header class="rx-navbar">
           <div class="container py-3 d-flex align-items-center justify-content-between gap-3 flex-wrap">
@@ -1841,9 +2583,13 @@
 
             <nav class="d-flex align-items-center gap-3 gap-md-4 flex-wrap">
               <button class="rx-nav-link ${ui.view === 'home' ? 'active' : ''}" data-nav="home">Home</button>
+              <button class="rx-nav-link d-inline-flex align-items-center gap-1 ${ui.view === 'ai' ? 'active' : ''}" data-nav="ai">
+                AI Insights
+                ${aiUnread > 0 ? `<span class="rx-badge badge-danger py-0 px-1" style="font-size:0.65rem;line-height:1.45;">${aiUnread}</span>` : ''}
+              </button>
+              <button class="rx-nav-link" data-action="goto-contact">Contact</button>
               <button class="rx-nav-link ${ui.view === 'menu' ? 'active' : ''}" data-nav="menu">Menu</button>
-              <button class="rx-nav-link" data-action="open-qr-demo">QR Demo</button>
-              ${ui.view === 'home' ? `<a class="rx-nav-link d-none d-md-inline-block" href="#contactSection">Contact</a>` : ''}
+              <button class="rx-nav-link d-none d-md-inline-block" data-action="open-qr-demo">QR Demo</button>
             </nav>
 
             <div class="d-flex align-items-center gap-2">
@@ -2428,12 +3174,13 @@
       tables:    { label: 'Tables & QR Codes', icon: 'tables', title: 'Tables & QR Ordering (T01–T20)', sub: 'Generate, preview, download, and test all 20 table QR codes.' },
       menu:      { label: 'Menu Management', icon: 'menu', title: 'Menu Management', sub: 'Add, edit, toggle availability, or delete dishes synced to the public menu.' },
       inventory: { label: 'Inventory', icon: 'inventory', title: 'Inventory Management', sub: 'Monitor stock quantities, minimum thresholds, and low-stock alerts.' },
-      ai:        { label: 'AI Insights', icon: 'ai', title: 'RESTOX AI Insights', sub: 'Demo AI — Insights generated from restaurant data.' },
+      ai:        { label: 'AI Insights', icon: 'ai', title: 'RESTOX AI — Intelligent Analytics', sub: 'RESTOX AI — Demo Intelligence · Inventory, wastage, sales & recommendations.' },
       settings:  { label: 'Settings', icon: 'settings', title: 'Settings', sub: 'Update restaurant profile, currency, QR URL, or reset demo data.' }
     };
 
     function renderErpNavList() {
       const a = computeAnalytics();
+      const aiUnread = runRestoxAiAnalysis().unreadCount;
       const allowed = ROLE_PAGES[state.session.role] || [];
       const buttons = allowed.map(key => {
         const m = ERP_NAV_META[key];
@@ -2441,6 +3188,7 @@
         if (key === 'orders' && a.pendingOrders > 0) badge = `<span class="rx-nav-count">${a.pendingOrders}</span>`;
         else if (key === 'kitchen' && (a.pendingOrders + a.activeOrders) > 0) badge = `<span class="rx-nav-count">${a.pendingOrders + a.activeOrders}</span>`;
         else if (key === 'inventory' && a.lowStock.length > 0) badge = `<span class="rx-nav-count">${a.lowStock.length}</span>`;
+        else if (key === 'ai' && aiUnread > 0) badge = `<span class="rx-nav-count" style="background:var(--rx-danger);color:#0B0D0C;">${aiUnread}</span>`;
         return `
           <button class="rx-sidebar-link ${ui.erpPage === key ? 'active' : ''}" data-erp-page="${key}">
             ${ICONS[m.icon]}
@@ -3159,41 +3907,43 @@
 
     /* ---------- ERP 6: INVENTORY MANAGEMENT ---------- */
     function renderErpInventory() {
+      const ai = runRestoxAiAnalysis();
       const totalItems = state.inventory.length;
-      const outCount = state.inventory.filter(i => i.qty <= 0).length;
-      const lowCount = state.inventory.filter(i => i.qty > 0 && i.qty <= i.minStock).length;
-      const okCount = totalItems - outCount - lowCount;
+      const healthyCount = ai.counts.healthy;
+      const attentionCount = ai.counts.low + ai.counts.critical + ai.counts.expiring + ai.counts.expired;
+      const overCount = ai.counts.overstocked;
 
       const q = ui.invSearch.trim().toLowerCase();
       const filtered = state.inventory.filter(it => {
-        const st = getStockStatus(it).label;
+        const rec = ai.items.find(x => x.id === it.id);
+        const st = rec ? rec.status : getStockStatus(it).label;
         const matchF = ui.invFilter === 'All' || st === ui.invFilter;
-        const matchQ = !q || it.name.toLowerCase().includes(q) || it.unit.toLowerCase().includes(q);
+        const matchQ = !q || it.name.toLowerCase().includes(q) || it.unit.toLowerCase().includes(q) || st.toLowerCase().includes(q);
         return matchF && matchQ;
       });
 
       return `
         <div class="row g-3 mb-4">
           <div class="col-6 col-md-3">
-            <div class="rx-kpi-card"><div class="rx-kpi-label">Total Items</div><div class="rx-kpi-value">${totalItems}</div></div>
+            <div class="rx-kpi-card"><div class="rx-kpi-label">Total Items</div><div class="rx-kpi-value">${totalItems}</div><div class="rx-muted small">${ai.counts.missing} missing from menu</div></div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="rx-kpi-card"><div class="rx-kpi-label">In Stock</div><div class="rx-kpi-value" style="color:var(--rx-success);">${okCount}</div></div>
+            <div class="rx-kpi-card"><div class="rx-kpi-label">Healthy Stock</div><div class="rx-kpi-value" style="color:var(--rx-success);">${healthyCount}</div><div class="rx-muted small">Score ${ai.scores.inventoryHealth}/100</div></div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="rx-kpi-card"><div class="rx-kpi-label">Low Stock</div><div class="rx-kpi-value" style="color:var(--rx-warning);">${lowCount}</div></div>
+            <div class="rx-kpi-card"><div class="rx-kpi-label">Needs Attention</div><div class="rx-kpi-value" style="color:var(--rx-warning);">${attentionCount}</div><div class="rx-muted small">${ai.counts.expired} expired · ${ai.counts.critical} critical</div></div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="rx-kpi-card"><div class="rx-kpi-label">Out of Stock</div><div class="rx-kpi-value" style="color:var(--rx-danger);">${outCount}</div></div>
+            <div class="rx-kpi-card"><div class="rx-kpi-label">Overstocked</div><div class="rx-kpi-value" style="color:var(--rx-info);">${overCount}</div><div class="rx-muted small">${ai.counts.wastage} wastage risk(s)</div></div>
           </div>
         </div>
 
         <div class="rx-card p-3 mb-4 d-flex flex-wrap gap-3 align-items-center justify-content-between">
           <div class="d-flex flex-wrap gap-2 align-items-center">
-            ${['All', 'In Stock', 'Low Stock', 'Out of Stock'].map(f => `
+            ${['All', 'Expired Product', 'Critical Stock', 'Expiring Soon', 'Low Stock', 'Overstocked', 'Healthy Stock'].map(f => `
               <button class="rx-pill ${ui.invFilter === f ? 'active' : ''}" data-action="inv-filter" data-status="${f}">${f}</button>
             `).join('')}
-            <div class="position-relative ms-sm-2" style="min-width:200px;">
+            <div class="position-relative ms-sm-1" style="min-width:190px;">
               <input type="search" id="invSearchInput" class="form-control form-control-sm ps-5" placeholder="Search stock..." value="${escapeHtml(ui.invSearch)}" />
               <span class="position-absolute top-50 translate-middle-y rx-muted" style="left:14px;pointer-events:none;">${ICONS.search}</span>
             </div>
@@ -3208,25 +3958,32 @@
             <div class="table-responsive">
               <table class="table rx-table table-hover">
                 <thead>
-                  <tr><th>Item Name</th><th>Available Qty</th><th>Unit</th><th>Minimum Stock</th><th>Status</th><th class="text-end">Actions</th></tr>
+                  <tr><th>Item Name</th><th>Qty</th><th>Min / Daily Use</th><th>Coverage</th><th>Expiry</th><th>AI Status</th><th class="text-end">Actions</th></tr>
                 </thead>
                 <tbody>
                   ${filtered.map(it => {
-                    const st = getStockStatus(it);
+                    const rec = ai.items.find(x => x.id === it.id);
+                    const daysExp = daysUntilDate(it.expiryDate);
+                    const expLabel = !it.expiryDate ? '—' : daysExp < 0 ? `<span style="color:var(--rx-danger);">${fmtShortDate(it.expiryDate)} (${Math.abs(daysExp)}d ago)</span>` : daysExp <= 3 ? `<span style="color:var(--rx-warning);">${fmtShortDate(it.expiryDate)} (${daysExp}d)</span>` : `<span class="rx-muted">${fmtShortDate(it.expiryDate)}</span>`;
                     return `
                       <tr>
-                        <td class="fw-semibold">${escapeHtml(it.name)}</td>
+                        <td>
+                          <div class="fw-semibold">${escapeHtml(it.name)}</div>
+                          ${rec && rec.wastageRisk ? `<div style="font-size:0.72rem;color:var(--rx-warning);">Wastage risk</div>` : ''}
+                        </td>
                         <td>
                           <div class="d-inline-flex align-items-center gap-2">
                             <button class="btn btn-rx-soft btn-sm px-2 py-0" data-action="inv-dec" data-id="${it.id}">-</button>
-                            <span class="fw-bold rx-mono" style="min-width:34px;text-align:center;">${it.qty}</span>
+                            <span class="fw-bold rx-mono" style="min-width:44px;text-align:center;">${formatQty(it.qty)} <span class="rx-muted fw-normal">${escapeHtml(it.unit)}</span></span>
                             <button class="btn btn-rx-soft btn-sm px-2 py-0" data-action="inv-inc" data-id="${it.id}">+</button>
                           </div>
                         </td>
-                        <td class="rx-muted">${escapeHtml(it.unit)}</td>
-                        <td class="rx-mono">${it.minStock} ${escapeHtml(it.unit)}</td>
-                        <td><span class="rx-badge ${st.cls}">${st.label}</span></td>
+                        <td class="small rx-muted">${formatQty(it.minStock)} min · ${formatQty(it.dailyConsumption || 0.5)}/day</td>
+                        <td class="small rx-mono">${rec ? `${rec.coverageDays}d <span class="rx-muted">/ ${rec.targetCoverageDays}d</span>` : '—'}</td>
+                        <td class="small text-nowrap">${expLabel}</td>
+                        <td>${rec ? aiStatusBadge(rec.status) : `<span class="rx-badge badge-neutral">—</span>`}</td>
                         <td class="text-end text-nowrap">
+                          <button class="btn btn-rx-soft btn-sm py-1 px-2 me-1" data-action="ai-view-product" data-id="${it.id}" title="AI Detail">${ICONS.eye}</button>
                           <button class="btn btn-rx-soft btn-sm py-1 px-2 me-1" data-action="edit-inv" data-id="${it.id}" title="Edit">${ICONS.edit}</button>
                           <button class="btn btn-rx-danger btn-sm py-1 px-2" data-action="delete-inv" data-id="${it.id}" title="Remove">${ICONS.trash}</button>
                         </td>
@@ -3241,150 +3998,518 @@
       `;
     }
 
-    /* ---------- ERP 7: SIMULATED AI INSIGHTS ---------- */
+    /* ---------- ERP 7 / PUBLIC AI: RESTOX AI INTELLIGENT ANALYTICS ---------- */
     function generateAiAnswer(question) {
-      const a = computeAnalytics();
-      const q = question.toLowerCase();
-      const best = a.bestSelling[0];
-      const slow = a.slowSelling[0];
+      const ai = runRestoxAiAnalysis();
+      const q = String(question || '').toLowerCase();
+      const s = ai.sales;
 
-      if (q.includes('perform') || q.includes('overall') || q.includes('summary') && !q.includes('revenue')) {
-        return `Performance Summary (Demo Rules): ${state.profile.name} has logged ${a.totalOrders} total orders (${a.completedOrders} completed, ${a.activeOrders} active, ${a.pendingOrders} pending, ${a.cancelledOrders} cancelled). Gross non-cancelled revenue is ${fmtMoney(a.totalRevenue)} with an average order value of ${fmtMoney(a.avgOrderValue)}. Table utilization is ${20 - a.tableCounts.Available}/20 tables currently Occupied, Preparing, Ready, or Reserved.`;
+      const expired = ai.items.filter(x => x.status === 'Expired Product');
+      const expiring = ai.items.filter(x => x.status === 'Expiring Soon');
+      const missing = ai.items.filter(x => x.status === 'Missing Product');
+      const critical = ai.items.filter(x => x.status === 'Critical Stock');
+      const low = ai.items.filter(x => x.status === 'Low Stock');
+      const overstocked = ai.items.filter(x => x.status === 'Overstocked');
+      const wastage = ai.items.filter(x => x.wastageRisk);
+
+      // Intent 1: Expired / near expiry
+      if (q.includes('expir') || q.includes('spoiled') || q.includes('stale') || q.includes('old')) {
+        const parts = [];
+        if (expired.length) parts.push(`EXPIRED (${expired.length}): ${expired.map(x => `${x.name} (${formatQty(x.qty)} ${x.unit}, expired ${Math.abs(x.daysToExpiry)}d ago on ${fmtShortDate(x.expiryDate)} — remove from usable stock & safely dispose; DO NOT use)`).join('; ')}.`);
+        else parts.push('No expired products detected right now.');
+        if (expiring.length) parts.push(`EXPIRING SOON (${expiring.length}): ${expiring.map(x => `${x.name} (${formatQty(x.qty)} ${x.unit}, expires in ${x.daysToExpiry}d on ${fmtShortDate(x.expiryDate)} — prioritise safe use)`).join('; ')}.`);
+        else parts.push('No items are expiring within the next 3 days.');
+        return parts.join(' ');
       }
-      if (q.includes('best') || q.includes('top') || q.includes('popular') || q.includes('sell')) {
-        if (!best) return 'No completed or active dish orders are recorded yet. Place a test order from the Digital Menu to see live rankings.';
-        const runner = a.bestSelling[1];
-        return `Best-Selling Dish: ${best.name} (${best.category}) leads with ${best.qty} units sold, generating ${fmtMoney(best.revenue)}.${runner ? ` Runner-up is ${runner.name} (${runner.qty} sold, ${fmtMoney(runner.revenue)}).` : ''}${slow ? ` Slowest-moving item on the menu is ${slow.name} (${slow.qty} sold).` : ''}`;
+
+      // Intent 2: Missing products / ingredients
+      if (q.includes('missing') || q.includes('absent') || q.includes('not in inventory')) {
+        if (!missing.length && !critical.filter(x => x.qty <= 0).length) {
+          return 'All ingredients mapped to active menu dishes are currently present in inventory with positive quantities.';
+        }
+        const parts = [];
+        if (missing.length) parts.push(`Missing from Inventory (${missing.length}): ${missing.map(x => `${x.name} (required by: ${x.usedInDishes.join(', ')})`).join('; ')}. Add them to inventory or mark those dishes unavailable.`);
+        const zeroStock = critical.filter(x => x.qty <= 0);
+        if (zeroStock.length) parts.push(`Zero Stock in Inventory (${zeroStock.length}): ${zeroStock.map(x => `${x.name} (0 ${x.unit} remaining${x.usedInDishes.length ? `, impacts ${x.usedInDishes.join(', ')}` : ''})`).join('; ')}.`);
+        return parts.join(' ');
       }
-      if (q.includes('restock') || q.includes('stock') || q.includes('inventory') || q.includes('low')) {
-        if (!a.lowStock.length) return 'All inventory items are comfortably above their minimum stock thresholds right now. No urgent restocking recommended.';
-        const list = a.lowStock.map(it => {
-          const target = Math.max(it.minStock * 2 - it.qty, it.minStock);
-          return `${it.name} (${it.qty}/${it.minStock} ${it.unit} → suggest +${target} ${it.unit})`;
-        }).join('; ');
-        return `Restocking Recommendations (${a.lowStock.length} flagged): ${list}.`;
+
+      // Intent 3: Overstocked
+      if (q.includes('overstock') || q.includes('excess') || q.includes('too much') || q.includes('surplus')) {
+        if (!overstocked.length) return 'No products are currently overstocked relative to their average daily consumption and target stock coverage.';
+        return `Overstocked Products (${overstocked.length}): ${overstocked.map(x => `${x.name} — ${formatQty(x.qty)} ${x.unit} on hand (${x.coverageDays} days coverage vs ${x.targetCoverageDays}-day target at ${formatQty(x.dailyConsumption)} ${x.unit}/day). Reduce next purchase.`).join(' | ')}`;
       }
-      if (q.includes('pending') || q.includes('waiting') || q.includes('kitchen') || q.includes('order')) {
-        return `Order Queue: There are ${a.pendingOrders} pending order(s) awaiting acceptance and ${a.activeOrders} active order(s) across Accepted, Preparing, and Ready states (${a.completedOrders} completed overall).`;
+
+      // Intent 4: Food wastage
+      if (q.includes('wast') || q.includes('loss') || q.includes('throw') || q.includes('spoilage')) {
+        if (!wastage.length) return 'Potential wastage risk looks minimal based on current demo stock coverage and expiry dates.';
+        return `Potential Wastage Risks (${wastage.length} demo estimate(s)): ${wastage.map(x => `${x.name} (${formatQty(x.wastageRiskQty)} ${x.unit} at risk — ${x.wastageReason})`).join(' | ')}. Note: These are demo estimates, not verified physical stock counts.`;
       }
-      if (q.includes('revenue') || q.includes('sales') || q.includes('money') || q.includes('income')) {
-        const bestDay = [...a.days].sort((x, y) => y.revenue - x.revenue)[0];
-        const today = a.days[a.days.length - 1];
-        return `Revenue Summary: Total non-cancelled revenue is ${fmtMoney(a.totalRevenue)} across ${a.totalOrders - a.cancelledOrders} valid orders (avg ${fmtMoney(a.avgOrderValue)}). Today's revenue is ${fmtMoney(today.revenue)} (${today.orders} orders). Strongest day in the 7-day window is ${bestDay.label} at ${fmtMoney(bestDay.revenue)}.`;
+
+      // Intent 5: Why unhealthy / health score
+      if (q.includes('unhealthy') || q.includes('health') || q.includes('problem') || q.includes('wrong') || q.includes('issue')) {
+        return `Inventory Health is ${ai.scores.inventoryHealth}/100 (Restaurant Health: ${ai.scores.restaurantHealth}/100). ${ai.summaryText}`;
       }
-      return `I am a rule-based Demo AI reading local restaurant data. Try asking one of the supported questions: "How is my restaurant performing?", "What is my best-selling dish?", "What items should I restock?", "How many orders are pending?", or "Show my revenue summary."`;
+
+      // Intent 6: Restock today
+      if (q.includes('restock') || q.includes('buy') || q.includes('purchase') || q.includes('order today')) {
+        const urgent = [...critical, ...low, ...missing];
+        if (!urgent.length && !expired.length) return 'Inventory levels meet minimum thresholds — no urgent restocking required today.';
+        const lines = [];
+        if (critical.length) lines.push(`Immediate: ${critical.map(x => `${x.name} (+${x.recommendedRestock} ${x.unit}, now ${formatQty(x.qty)})`).join(', ')}.`);
+        if (low.length) lines.push(`Low Stock: ${low.map(x => `${x.name} (+${Math.max(x.shortfallToMin, 1)} ${x.unit} to min, or +${x.recommendedRestock} to target)`).join(', ')}.`);
+        if (missing.length) lines.push(`Add Missing: ${missing.map(x => `${x.name} (for ${x.usedInDishes.join(', ')})`).join(', ')}.`);
+        if (expired.length) lines.push(`Replace After Disposal: ${expired.map(x => `${x.name} (expired batch — dispose first)`).join(', ')}.`);
+        return `Recommended Restock Plan (requires manager approval): ${lines.join(' ')}`;
+      }
+
+      // Intent 7: Running low / critical
+      if (q.includes('low') || q.includes('critical') || q.includes('running out') || q.includes('exhaust')) {
+        if (!low.length && !critical.length) return 'Great news — no products are currently below their minimum stock thresholds.';
+        const parts = [];
+        if (critical.length) parts.push(`Critical Stock (${critical.length}): ${critical.map(x => `${x.name} (${formatQty(x.qty)}/${formatQty(x.minStock)} ${x.unit})`).join(', ')}.`);
+        if (low.length) parts.push(`Low Stock (${low.length}): ${low.map(x => `${x.name} (${formatQty(x.qty)}/${formatQty(x.minStock)} ${x.unit}, restock ~${Math.max(x.shortfallToMin, 1)} ${x.unit})`).join(', ')}.`);
+        return parts.join(' ');
+      }
+
+      // Intent 8: Best / least selling dishes / combos
+      if (q.includes('most') || q.includes('best') || q.includes('top') || q.includes('popular') || q.includes('dish') || q.includes('sell') || q.includes('combo') || q.includes('least')) {
+        const best = s.bestSelling[0];
+        const runner = s.bestSelling[1];
+        const least = s.leastSelling[0];
+        const combo = s.combos[0];
+        if (!best) return 'No dish sales recorded yet in order history.';
+        return `Top Seller: ${best.name} (${best.qty} sold, ${fmtMoney(best.revenue)}).${runner ? ` #2: ${runner.name} (${runner.qty} sold).` : ''}${least ? ` Least-selling: ${least.name} (${least.qty} sold).` : ''}${combo ? ` Top combo: ${combo.pair} (${combo.count} orders together).` : ''}`;
+      }
+
+      // Intent 9: Pending / kitchen / queue / peak
+      if (q.includes('pending') || q.includes('queue') || q.includes('peak') || q.includes('busy')) {
+        return `Order Queue: ${s.pendingOrders} pending, ${s.activeOrders} active, ${s.completedOrders} completed. Peak ordering period: ${s.topPeak.label} (${s.topPeak.orders} order(s), ${fmtMoney(s.topPeak.revenue)}).`;
+      }
+
+      // Intent 10: Revenue / performance
+      if (q.includes('perform') || q.includes('revenue') || q.includes('sales') || q.includes('summary') || q.includes('analyse') || q.includes('analyze')) {
+        return `Performance Overview — Restaurant Health: ${ai.scores.restaurantHealth}/100, Inventory Health: ${ai.scores.inventoryHealth}/100. Total revenue: ${fmtMoney(s.totalRevenue)} across ${s.totalOrders - s.cancelledOrders} valid orders (AOV: ${fmtMoney(s.avgOrderValue)}). Peak window: ${s.topPeak.label}. ${ai.unreadCount} unread AI alert(s) require review.`;
+      }
+
+      return `RESTOX AI — Demo Intelligence read ${ai.counts.total} inventory/menu items & ${s.totalOrders} orders. Try asking: "Analyse my restaurant performance.", "Which products are running low?", "Which products are overstocked?", "Are any products missing?", "Are any products expired or near expiry?", "What should I restock today?", "Show me potential food wastage.", or "Which dishes are selling the most?"`;
     }
 
-    function renderErpAI() {
-      const a = computeAnalytics();
-      const best = a.bestSelling[0];
-      const slow = a.slowSelling[0];
-      const suggestedRestock = a.lowStock.map(it => ({
-        name: it.name,
-        add: Math.max(it.minStock * 2 - it.qty, it.minStock),
-        unit: it.unit,
-        qty: it.qty,
-        min: it.minStock
-      }));
+    function renderScoreRing(score, label) {
+      const r = 36, circ = 2 * Math.PI * r;
+      const clamped = Math.max(0, Math.min(100, score));
+      const offset = circ - (clamped / 100) * circ;
+      const color = clamped >= 75 ? '#7DE39A' : clamped >= 50 ? '#FFC66D' : '#FF7777';
+      return `
+        <div class="d-flex align-items-center gap-3">
+          <svg class="rx-ai-score-ring" viewBox="0 0 92 92">
+            <circle cx="46" cy="46" r="${r}" fill="none" stroke="#293128" stroke-width="8"/>
+            <circle cx="46" cy="46" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 46 46)"/>
+            <text x="46" y="51" text-anchor="middle" fill="#F5F7F2" font-size="20" font-weight="800">${clamped}</text>
+          </svg>
+          <div>
+            <div class="rx-kpi-label">${escapeHtml(label)}</div>
+            <div class="fw-bold" style="color:${color};">${clamped >= 75 ? 'Healthy' : clamped >= 50 ? 'Needs Attention' : 'At Risk'}</div>
+            <div class="rx-muted" style="font-size:0.75rem;">Out of 100 · Live rules</div>
+          </div>
+        </div>
+      `;
+    }
 
-      const quickQuestions = [
-        'How is my restaurant performing?',
-        'What is my best-selling dish?',
-        'What items should I restock?',
-        'How many orders are pending?',
-        'Show my revenue summary.'
-      ];
+    function renderRestoxAiDashboard(isPublic = false) {
+      const ai = runRestoxAiAnalysis();
+      const s = ai.sales;
+
+      // Filter inventory table
+      const invRows = ai.items.filter(x => ui.aiInvFilter === 'All' || x.status === ui.aiInvFilter);
+      // Filter notifications
+      const notifRows = ai.notifications.filter(n => {
+        if (ui.aiNotifFilter === 'Unread') return !n.read;
+        if (ui.aiNotifFilter === 'Critical') return n.severity === 'critical';
+        return true;
+      });
+
+      // Peak chart SVG
+      const maxPeak = Math.max(1, ...s.peakBuckets.map(b => b.orders));
+      const peakBars = s.peakBuckets.filter(b => b.orders > 0 || b.label !== 'Off-Peak (0–12)').map((b, i, arr) => {
+        const w = 440, h = 155, padB = 26, plotH = h - padB - 20;
+        const slot = (w - 24) / arr.length;
+        const bw = Math.min(48, slot * 0.58);
+        const bh = b.orders > 0 ? Math.max(8, (b.orders / maxPeak) * plotH) : 3;
+        const x = 12 + i * slot + (slot - bw) / 2;
+        const y = 20 + plotH - bh;
+        const isTop = b.label === s.topPeak.label && b.orders > 0;
+        return `
+          <g class="rx-bar-group">
+            <title>${b.label}: ${b.orders} orders (${fmtMoney(b.revenue)})</title>
+            <rect class="rx-bar-rect" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${isTop ? '#C6FF4D' : b.orders > 0 ? '#9ACB39' : '#293128'}"/>
+            <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="${isTop ? '#C6FF4D' : '#929A90'}" font-size="10" font-weight="700">${b.orders}</text>
+            <text x="${(x + bw / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#929A90" font-size="9.5" font-weight="600">${b.label.split(' ')[0]}</text>
+          </g>
+        `;
+      }).join('');
 
       return `
-        <div class="rx-table-banner mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <div class="d-flex align-items-center gap-2">
-            <span class="rx-badge badge-lime">${ICONS.ai} Demo AI — Insights generated from restaurant data.</span>
+        <!-- Header Banner -->
+        <div class="rx-table-banner mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            ${ICONS.aiMark}
+            <div>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h5 class="fw-bold mb-0">RESTOX AI</h5>
+                <span class="rx-badge badge-lime">RESTOX AI — Demo Intelligence</span>
+              </div>
+              <div class="rx-muted small">Rule-based analytics computed live from LocalStorage inventory, menu mappings & orders. No external AI model connected.</div>
+            </div>
           </div>
-          <span class="rx-muted small">Simulated using local JavaScript rules · No external AI API connected</span>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-rx-soft btn-sm" data-action="refresh-ai">Recalculate Insights</button>
+            ${isPublic ? `<button class="btn btn-rx btn-sm" data-action="open-inventory-from-ai">Manage in ERP</button>` : `<button class="btn btn-rx-outline btn-sm" data-erp-page="inventory">Open Inventory</button>`}
+          </div>
         </div>
 
+        <!-- A. AI Overview & Health Scores -->
         <div class="row g-3 mb-4">
           <div class="col-md-6 col-xl-4">
-            <div class="rx-card rx-card-hover p-4 h-100">
-              <div class="rx-muted small text-uppercase fw-bold mb-2">Performance Summary</div>
-              <div class="fw-bold fs-5 mb-2">${a.totalOrders} Orders · ${fmtMoney(a.totalRevenue)}</div>
-              <p class="rx-muted small mb-0">${a.completedOrders} completed, ${a.activeOrders} active in kitchen, and ${a.tableCounts.Available} of 20 tables currently available for seating.</p>
+            <div class="rx-card rx-card-hover p-3 h-100 d-flex align-items-center">
+              ${renderScoreRing(ai.scores.restaurantHealth, 'Restaurant Health Score')}
             </div>
           </div>
-
           <div class="col-md-6 col-xl-4">
-            <div class="rx-card rx-card-hover p-4 h-100">
-              <div class="rx-muted small text-uppercase fw-bold mb-2">Best-Selling Dish</div>
-              <div class="fw-bold fs-5 rx-accent mb-2">${best ? escapeHtml(best.name) : 'No sales yet'}</div>
-              <p class="rx-muted small mb-0">${best ? `${best.qty} orders sold · ${fmtMoney(best.revenue)} revenue generated (${escapeHtml(best.category)}).` : 'Submit orders to populate dish rankings.'}</p>
+            <div class="rx-card rx-card-hover p-3 h-100 d-flex align-items-center">
+              ${renderScoreRing(ai.scores.inventoryHealth, 'Inventory Health Score')}
             </div>
           </div>
-
-          <div class="col-md-6 col-xl-4">
-            <div class="rx-card rx-card-hover p-4 h-100">
-              <div class="rx-muted small text-uppercase fw-bold mb-2">Slow-Selling Dish</div>
-              <div class="fw-bold fs-5 mb-2">${slow ? escapeHtml(slow.name) : '—'}</div>
-              <p class="rx-muted small mb-0">${slow ? `Only ${slow.qty} unit(s) sold so far. Consider featuring it on the homepage or bundling with a beverage.` : 'Insufficient data.'}</p>
+          <div class="col-6 col-xl-2">
+            <div class="rx-kpi-card">
+              <div class="rx-kpi-label">Stock Avail.</div>
+              <div class="rx-kpi-value rx-accent">${ai.scores.stockAvailability}%</div>
+              <div class="rx-muted small">${ai.counts.healthy}/${ai.counts.total} healthy</div>
             </div>
           </div>
-
-          <div class="col-md-6 col-xl-4">
-            <div class="rx-card rx-card-hover p-4 h-100">
-              <div class="rx-muted small text-uppercase fw-bold mb-2">Revenue Observation</div>
-              <div class="fw-bold fs-5 mb-2">${fmtMoney(a.avgOrderValue)} Avg Ticket</div>
-              <p class="rx-muted small mb-0">${a.cancelledOrders > 0 ? `${a.cancelledOrders} cancelled order(s) excluded from revenue totals.` : 'Zero cancelled orders recorded.'} 5% demo tax is itemized at checkout.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-xl-4">
-            <div class="rx-card rx-card-hover p-4 h-100">
-              <div class="rx-muted small text-uppercase fw-bold mb-2">Pending Order Summary</div>
-              <div class="fw-bold fs-5 mb-2" style="color:var(--rx-warning);">${a.pendingOrders} Pending</div>
-              <p class="rx-muted small mb-0">${a.pendingOrders > 0 ? 'Review the Kitchen Display System to accept incoming orders promptly.' : 'Queue is clear — no orders awaiting acceptance.'}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-xl-4">
-            <div class="rx-card rx-card-hover p-4 h-100">
-              <div class="rx-muted small text-uppercase fw-bold mb-2">Suggested Restocking</div>
-              ${suggestedRestock.length ? `
-                <div class="small rx-muted">
-                  ${suggestedRestock.slice(0, 3).map(s => `<div>• <strong class="text-white">${escapeHtml(s.name)}</strong>: add ~${s.add} ${escapeHtml(s.unit)}</div>`).join('')}
-                  ${suggestedRestock.length > 3 ? `<div class="mt-1">+${suggestedRestock.length - 3} more low-stock item(s)</div>` : ''}
-                </div>
-              ` : `<p class="rx-muted small mb-0">All ingredients are above minimum thresholds.</p>`}
+          <div class="col-6 col-xl-2">
+            <div class="rx-kpi-card">
+              <div class="rx-kpi-label">Wastage Risks</div>
+              <div class="rx-kpi-value" style="color:var(--rx-warning);">${ai.counts.wastage}</div>
+              <div class="rx-muted small">${ai.counts.expired} exp · ${ai.counts.expiring} soon</div>
             </div>
           </div>
         </div>
 
-        <!-- Simple Demo AI Chat -->
-        <div class="rx-card p-4">
+        <!-- B. Natural-Language AI Analysis Summary -->
+        <div class="rx-ai-summary-box mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="rx-section-label mb-0">AI Analysis Summary</span>
+            <span class="rx-muted small">${ai.unreadCount} unread alert(s) · ${ai.recommendations.length} recommendation(s)</span>
+          </div>
+          <p class="mb-0" style="font-size:0.98rem;line-height:1.6;color:#e8ede5;">${escapeHtml(ai.summaryText)}</p>
+        </div>
+
+        <!-- Quick Category Metric Strip (All 7 Classifications) -->
+        <div class="row g-2 mb-4">
+          ${[
+            { label: 'Healthy Stock', val: ai.counts.healthy, cls: 'rx-ai-status-healthy' },
+            { label: 'Low Stock', val: ai.counts.low, cls: 'rx-ai-status-low' },
+            { label: 'Critical Stock', val: ai.counts.critical, cls: 'rx-ai-status-critical' },
+            { label: 'Overstocked', val: ai.counts.overstocked, cls: 'rx-ai-status-overstock' },
+            { label: 'Missing Product', val: ai.counts.missing, cls: 'rx-ai-status-missing' },
+            { label: 'Expiring Soon', val: ai.counts.expiring, cls: 'rx-ai-status-expiring' },
+            { label: 'Expired Product', val: ai.counts.expired, cls: 'rx-ai-status-expired' }
+          ].map(c => `
+            <div class="col-6 col-sm-4 col-lg">
+              <button class="rx-card rx-card-hover p-2 px-3 w-100 text-start" style="cursor:pointer;" data-action="ai-inv-filter" data-status="${c.label}">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-bold fs-5">${c.val}</span>
+                  <span class="rx-badge ${c.cls} py-0 px-2" style="font-size:0.65rem;">Filter</span>
+                </div>
+                <div class="rx-muted text-truncate" style="font-size:0.74rem;margin-top:2px;">${c.label}</div>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- C. Inventory Intelligence Classification Table -->
+        <div class="rx-card overflow-hidden mb-4">
+          <div class="p-3 px-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-color: var(--rx-border) !important;">
+            <div>
+              <h6 class="fw-bold mb-0">Inventory Intelligence & Stock Classification</h6>
+              <div class="rx-muted small">Every item classified using live stock, daily consumption, target coverage, expiry date & active menu mapping.</div>
+            </div>
+            <div class="d-flex flex-wrap gap-1">
+              ${['All', 'Expired Product', 'Missing Product', 'Critical Stock', 'Expiring Soon', 'Low Stock', 'Overstocked', 'Healthy Stock'].map(st => `
+                <button class="rx-pill py-1 px-2" style="font-size:0.74rem;" data-action="ai-inv-filter" data-status="${st}">${st === 'All' ? 'All' : st.replace(' Product', '').replace(' Stock', '')}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table rx-table table-hover">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Min</th>
+                  <th>Usage / Day</th>
+                  <th>Coverage vs Target</th>
+                  <th>Expiry</th>
+                  <th>Classification</th>
+                  <th class="text-end">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${invRows.length ? invRows.map(x => `
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">${escapeHtml(x.name)}</div>
+                      ${x.wastageRisk ? `<div style="font-size:0.72rem;color:var(--rx-warning);">⚠ Potential wastage (~${formatQty(x.wastageRiskQty)} ${escapeHtml(x.unit)})</div>` : ''}
+                      ${x.isMissing ? `<div style="font-size:0.72rem;color:#E2A8FF;">Active menu: ${escapeHtml(x.usedInDishes.join(', '))}</div>` : ''}
+                    </td>
+                    <td class="rx-mono fw-semibold">${x.isMissing ? '—' : `${formatQty(x.qty)} ${escapeHtml(x.unit)}`}</td>
+                    <td class="rx-mono rx-muted">${x.isMissing ? '—' : `${formatQty(x.minStock)}`}</td>
+                    <td class="rx-mono rx-muted">${x.isMissing ? '—' : `${formatQty(x.dailyConsumption)}/${escapeHtml(x.unit)}`}</td>
+                    <td class="small">
+                      ${x.isMissing ? '<span class="rx-muted">Missing</span>' : `<span class="fw-semibold">${x.coverageDays}d</span> <span class="rx-muted">/ ${x.targetCoverageDays}d</span>`}
+                    </td>
+                    <td class="small text-nowrap">
+                      ${!x.expiryDate ? '<span class="rx-muted">—</span>' : x.daysToExpiry < 0 ? `<span style="color:var(--rx-danger);font-weight:700;">Expired (${Math.abs(x.daysToExpiry)}d ago)</span>` : x.daysToExpiry <= 3 ? `<span style="color:var(--rx-warning);font-weight:700;">In ${x.daysToExpiry}d (${fmtShortDate(x.expiryDate)})</span>` : `<span class="rx-muted">${fmtShortDate(x.expiryDate)}</span>`}
+                    </td>
+                    <td>${aiStatusBadge(x.status)}</td>
+                    <td class="text-end"><button class="btn btn-rx-soft btn-sm py-1 px-2" data-action="ai-view-product" data-id="${x.id}">View</button></td>
+                  </tr>
+                `).join('') : `<tr><td colspan="8" class="text-center py-4 rx-muted">No inventory items match "${escapeHtml(ui.aiInvFilter)}".</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- D. AI Notification Centre -->
+        <div class="rx-card p-4 mb-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
-              <h6 class="fw-bold mb-0">Ask Demo AI</h6>
-              <div class="rx-muted small">Click any predefined question or type a keyword (e.g., revenue, stock, pending).</div>
+              <div class="d-flex align-items-center gap-2">
+                <h6 class="fw-bold mb-0">AI Notification Centre</h6>
+                ${ai.unreadCount > 0 ? `<span class="rx-badge badge-danger">${ai.unreadCount} unread</span>` : `<span class="rx-badge badge-success">All caught up</span>`}
+              </div>
+              <div class="rx-muted small">Automatically regenerated when inventory, menu, or orders change — deduplicated by condition.</div>
             </div>
-            <button class="btn btn-rx-soft btn-sm" data-action="clear-ai-chat">Clear Chat</button>
+            <div class="d-flex flex-wrap gap-2">
+              ${['All', 'Unread', 'Critical'].map(f => `
+                <button class="rx-pill py-1 px-3 ${ui.aiNotifFilter === f ? 'active' : ''}" style="font-size:0.78rem;" data-action="ai-notif-filter" data-filter="${f}">${f}</button>
+              `).join('')}
+              ${ai.unreadCount > 0 ? `<button class="btn btn-rx-soft btn-sm" data-action="ai-mark-all-read">Mark All Read</button>` : ''}
+            </div>
+          </div>
+
+          ${notifRows.length ? `
+            <div class="d-flex flex-column gap-2">
+              ${notifRows.map(n => `
+                <div class="rx-ai-notif sev-${n.severity} ${n.read ? 'is-read' : ''}">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                      <span class="fw-bold small">${escapeHtml(n.title)}</span>
+                      <span class="rx-badge ${n.severity === 'critical' ? 'badge-danger' : n.severity === 'high' ? 'badge-warning' : n.severity === 'medium' ? 'badge-info' : 'badge-lime'}" style="font-size:0.66rem;padding:2px 8px;">${escapeHtml(n.severity.toUpperCase())}</span>
+                      ${!n.read ? `<span class="rx-badge badge-lime" style="font-size:0.65rem;padding:1px 7px;">Unread</span>` : ''}
+                    </div>
+                    <span class="rx-muted" style="font-size:0.73rem;">${fmtRelative(n.detectedAt)}</span>
+                  </div>
+                  <div class="small mb-1" style="color:#d6ddd3;">${escapeHtml(n.issue)}</div>
+                  <div class="small rx-accent mb-2"><strong>Recommended:</strong> ${escapeHtml(n.action)}</div>
+                  <div class="d-flex flex-wrap gap-2">
+                    ${!n.read ? `<button class="btn btn-rx-soft btn-sm py-0 px-2" style="font-size:0.76rem;" data-action="ai-notif-read" data-key="${escapeHtml(n.key)}">Mark as Read</button>` : ''}
+                    <button class="btn btn-rx-soft btn-sm py-0 px-2" style="font-size:0.76rem;" data-action="ai-notif-dismiss" data-key="${escapeHtml(n.key)}">Dismiss</button>
+                    ${n.productId ? `<button class="btn btn-rx-outline btn-sm py-0 px-2" style="font-size:0.76rem;" data-action="ai-view-product" data-id="${escapeHtml(n.productId)}">View Product</button>` : ''}
+                    <button class="btn btn-rx-outline btn-sm py-0 px-2" style="font-size:0.76rem;" data-action="open-inventory-from-ai">Open Inventory</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<div class="rx-empty py-4 small">No alerts match this filter. ${state.aiMeta.dismissedKeys.length ? `<button class="btn btn-link btn-sm rx-accent p-0 ms-1" data-action="ai-restore-notifs">Restore dismissed alerts</button>` : ''}</div>`}
+        </div>
+
+        <!-- E. Sales & Business Analytics -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <div class="rx-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h6 class="fw-bold mb-0">Peak Ordering Periods</h6>
+                  <div class="rx-muted small">Top window: <strong class="rx-accent">${escapeHtml(s.topPeak.label)}</strong> (${s.topPeak.orders} orders)</div>
+                </div>
+                <span class="rx-badge badge-lime">AOV ${fmtMoney(s.avgOrderValue)}</span>
+              </div>
+              <svg viewBox="0 0 440 155" style="width:100%;height:auto;display:block;">
+                <line x1="12" y1="129" x2="428" y2="129" stroke="#293128" stroke-width="1"/>
+                ${peakBars}
+              </svg>
+              <div class="mt-3 pt-3 border-top d-flex justify-content-between small" style="border-color: var(--rx-border) !important;">
+                <span class="rx-muted">Last 3 days: <strong class="text-white">${fmtMoney(s.recentRev)}</strong></span>
+                <span class="rx-muted">Prior 4 days: <strong class="text-white">${fmtMoney(s.earlierRev)}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="rx-card p-4 h-100">
+              <h6 class="fw-bold mb-1">Frequently Ordered Combinations</h6>
+              <div class="rx-muted small mb-3">Calculated from co-occurring items across ${s.totalOrders - s.cancelledOrders} valid orders.</div>
+              ${s.combos.length ? `
+                <div class="d-flex flex-column gap-2 mb-3">
+                  ${s.combos.map((c, idx) => `
+                    <div class="rx-elevated px-3 py-2 d-flex justify-content-between align-items-center gap-2">
+                      <div class="small"><span class="rx-accent fw-bold me-2">#${idx + 1}</span>${escapeHtml(c.pair)}</div>
+                      <span class="rx-badge badge-lime">${c.count}×</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `<div class="rx-empty py-3 small">Place multi-item orders to reveal dish combinations.</div>`}
+
+              <div class="row g-2 mt-2">
+                <div class="col-6">
+                  <div class="rx-elevated p-2 px-3">
+                    <div class="rx-muted" style="font-size:0.7rem;">BEST-SELLING</div>
+                    <div class="fw-bold small rx-accent text-truncate">${s.bestSelling[0] ? escapeHtml(s.bestSelling[0].name) : '—'}</div>
+                    <div class="rx-muted" style="font-size:0.72rem;">${s.bestSelling[0] ? `${s.bestSelling[0].qty} sold · ${fmtMoney(s.bestSelling[0].revenue)}` : ''}</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="rx-elevated p-2 px-3">
+                    <div class="rx-muted" style="font-size:0.7rem;">LEAST-SELLING</div>
+                    <div class="fw-bold small text-truncate">${s.leastSelling[0] ? escapeHtml(s.leastSelling[0].name) : '—'}</div>
+                    <div class="rx-muted" style="font-size:0.72rem;">${s.leastSelling[0] ? `${s.leastSelling[0].qty} sold` : ''}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- F. AI Recommendation Engine -->
+        <div class="rx-card overflow-hidden mb-4">
+          <div class="p-3 px-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-color: var(--rx-border) !important;">
+            <div>
+              <h6 class="fw-bold mb-0">AI Recommendation Engine</h6>
+              <div class="rx-muted small">Every action includes its rationale. Manager approval is required — nothing is auto-modified.</div>
+            </div>
+            <span class="rx-badge badge-neutral">Advisory Only</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table rx-table table-hover">
+              <thead><tr><th>Situation</th><th>Product / Metric</th><th>Recommended Action</th><th>Why It Matters</th></tr></thead>
+              <tbody>
+                ${ai.recommendations.map(r => `
+                  <tr>
+                    <td><span class="rx-badge ${r.badgeCls}">${escapeHtml(r.situation)}</span></td>
+                    <td class="fw-semibold text-nowrap">${escapeHtml(r.target)}</td>
+                    <td class="small" style="color:#e6ece2;">${escapeHtml(r.action)}</td>
+                    <td class="small rx-muted">${escapeHtml(r.reason)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- G. Ask RESTOX AI Chat Interface -->
+        <div class="rx-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              ${ICONS.aiMark}
+              <div>
+                <h6 class="fw-bold mb-0">Ask RESTOX AI</h6>
+                <div class="rx-muted small">Natural-language intent matching over live demo data (no external AI API).</div>
+              </div>
+            </div>
+            <button class="btn btn-rx-soft btn-sm" data-action="clear-ai-chat">Clear Conversation</button>
           </div>
 
           <div class="d-flex flex-wrap gap-2 mb-3">
-            ${quickQuestions.map(q => `
-              <button class="rx-pill" data-action="ai-quick" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>
+            ${AI_SUGGESTED_QUESTIONS.map(q => `
+              <button class="rx-ai-chip" data-action="ai-quick" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>
             `).join('')}
           </div>
 
           <div class="rx-chat-box mb-3" id="aiChatBox">
-            ${ui.aiChat.map(m => `
-              <div class="rx-chat-msg ${m.role}">${escapeHtml(m.text)}</div>
-            `).join('')}
+            ${ui.aiChat.map(m => `<div class="rx-chat-msg ${m.role}">${escapeHtml(m.text)}</div>`).join('')}
           </div>
 
           <form id="aiChatForm" class="d-flex gap-2">
-            <input type="text" id="aiQuestionInput" class="form-control" placeholder="Ask about performance, best sellers, restocking, pending orders..." />
-            <button type="submit" class="btn btn-rx flex-shrink-0">Ask</button>
+            <input type="text" id="aiQuestionInput" class="form-control" placeholder="Ask about low stock, overstock, expired items, wastage, or top dishes..." />
+            <button type="submit" class="btn btn-rx flex-shrink-0">Send</button>
           </form>
         </div>
       `;
+    }
+
+    function renderErpAI() {
+      return renderRestoxAiDashboard(false);
+    }
+
+    function renderPublicAiView() {
+      return `
+        ${renderPublicNavbar()}
+        <main class="container py-4 py-md-5">
+          ${renderRestoxAiDashboard(true)}
+        </main>
+        ${renderFooter()}
+        <button class="rx-fab-menu" data-nav="menu" aria-label="Go to Menu" title="Go to Menu">
+          ${ICONS.utensils}
+          <span class="rx-fab-menu-label">Go to Menu</span>
+        </button>
+      `;
+    }
+
+    function renderAiAssistantOverlay() {
+      const root = document.getElementById('rxAiAssistantRoot');
+      if (!root) return;
+      const ai = runRestoxAiAnalysis();
+      const hasMenuFab = ui.view === 'home' || ui.view === 'ai';
+      const posClass = hasMenuFab ? '' : 'rx-fab-ai-low';
+      const countClass = hasMenuFab ? '' : 'low';
+      const panelClass = hasMenuFab ? '' : 'low';
+
+      root.innerHTML = `
+        ${ai.unreadCount > 0 && !ui.aiPanelOpen ? `<span class="rx-fab-ai-count ${countClass}">${ai.unreadCount}</span>` : ''}
+        <button type="button" class="rx-fab-ai ${posClass}" data-action="toggle-ai-panel" aria-label="Ask RESTOX AI" title="Ask RESTOX AI">
+          ${ICONS.ai}
+          <span class="rx-fab-ai-label">Ask RESTOX AI</span>
+        </button>
+
+        ${ui.aiPanelOpen ? `
+          <div class="rx-ai-panel ${panelClass}" role="dialog" aria-label="Ask RESTOX AI Assistant">
+            <div class="rx-ai-panel-header">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                ${ICONS.aiMark}
+                <div class="min-w-0">
+                  <div class="fw-bold small text-truncate">Ask RESTOX AI</div>
+                  <div class="rx-muted" style="font-size:0.7rem;">RESTOX AI — Demo Intelligence</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                <button type="button" class="btn btn-rx-soft btn-sm py-0 px-2" style="font-size:0.72rem;" data-action="open-ai-full">Full Page</button>
+                <button type="button" class="btn btn-rx-soft btn-sm py-0 px-2" style="font-size:0.72rem;" data-action="clear-ai-chat" title="Clear conversation">Clear</button>
+                <button type="button" class="btn-close btn-close-white btn-sm ms-1" data-action="toggle-ai-panel" aria-label="Close"></button>
+              </div>
+            </div>
+
+            <div class="rx-ai-panel-messages" id="aiPanelMessages">
+              ${ui.aiChat.map(m => `<div class="rx-chat-msg ${m.role}" style="font-size:0.84rem;max-width:92%;">${escapeHtml(m.text)}</div>`).join('')}
+            </div>
+
+            <div class="p-2 border-top" style="background:var(--rx-bg-2);border-color:var(--rx-border) !important;">
+              <div class="d-flex gap-1 overflow-auto pb-2">
+                ${AI_SUGGESTED_QUESTIONS.map(q => `<button type="button" class="rx-ai-chip" data-action="ai-quick" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
+              </div>
+              <form id="aiPanelForm" class="d-flex gap-2">
+                <input type="text" id="aiPanelInput" class="form-control form-control-sm" placeholder="Ask about stock, expiry, sales..." autocomplete="off" />
+                <button type="submit" class="btn btn-rx btn-sm flex-shrink-0 px-3">Send</button>
+              </form>
+            </div>
+          </div>
+        ` : ''}
+      `;
+      if (ui.aiPanelOpen) {
+        const box = document.getElementById('aiPanelMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
     }
 
     /* ---------- ERP 8: SETTINGS ---------- */
@@ -3644,6 +4769,10 @@
               <label class="form-label">Description</label>
               <textarea name="description" class="form-control" rows="2" required>${existing ? escapeHtml(existing.description) : ''}</textarea>
             </div>
+            <div class="mb-3">
+              <label class="form-label">Mapped Ingredients <span class="rx-muted small">(comma-separated for RESTOX AI)</span></label>
+              <input type="text" name="ingredients" class="form-control" placeholder="e.g. Paneer, Tomatoes, Spices" value="${existing && Array.isArray(existing.ingredients) ? escapeHtml(existing.ingredients.join(', ')) : ''}" />
+            </div>
             <div class="d-flex gap-4">
               <div class="form-check form-switch">
                 <input class="form-check-input" type="checkbox" id="dishAvailChk" name="available" ${!existing || existing.available ? 'checked' : ''} />
@@ -3677,10 +4806,10 @@
               <label class="form-label">Item Name</label>
               <input type="text" name="name" class="form-control" value="${existing ? escapeHtml(existing.name) : ''}" required />
             </div>
-            <div class="row g-3">
+            <div class="row g-3 mb-3">
               <div class="col-4">
                 <label class="form-label">Quantity</label>
-                <input type="number" name="qty" class="form-control" min="0" step="1" value="${existing ? existing.qty : 0}" required />
+                <input type="number" name="qty" class="form-control" min="0" step="0.1" value="${existing ? existing.qty : 0}" required />
               </div>
               <div class="col-4">
                 <label class="form-label">Unit</label>
@@ -3688,7 +4817,21 @@
               </div>
               <div class="col-4">
                 <label class="form-label">Min Stock</label>
-                <input type="number" name="minStock" class="form-control" min="0" step="1" value="${existing ? existing.minStock : 5}" required />
+                <input type="number" name="minStock" class="form-control" min="0" step="0.1" value="${existing ? existing.minStock : 5}" required />
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-4">
+                <label class="form-label">Daily Usage</label>
+                <input type="number" name="dailyConsumption" class="form-control" min="0.1" step="0.1" value="${existing ? (existing.dailyConsumption || 1) : 1}" required />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Target Days</label>
+                <input type="number" name="targetCoverageDays" class="form-control" min="1" step="1" value="${existing ? (existing.targetCoverageDays || 7) : 7}" required />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Expiry Date</label>
+                <input type="date" name="expiryDate" class="form-control" value="${existing && existing.expiryDate ? escapeHtml(existing.expiryDate) : isoDateOffset(14)}" required />
               </div>
             </div>
           </div>
@@ -3811,6 +4954,10 @@
         }
       } else if (ui.view === 'menu') {
         app.innerHTML = renderMenuView();
+      } else if (ui.view === 'ai') {
+        app.innerHTML = renderPublicAiView();
+        const box = document.getElementById('aiChatBox');
+        if (box) box.scrollTop = box.scrollHeight;
       } else if (ui.view === 'login') {
         app.innerHTML = renderLoginView();
       } else {
@@ -3820,6 +4967,9 @@
       // Keep mobile cart body synced
       const mobCart = document.getElementById('cartOffcanvasBody');
       if (mobCart) mobCart.innerHTML = renderCartMarkup();
+
+      // Keep floating Ask RESTOX AI button & panel synced on all views
+      renderAiAssistantOverlay();
     }
 
     function updatePwaStatus() {
@@ -4035,12 +5185,100 @@
         }
         case 'inv-inc': {
           const it = state.inventory.find(x => x.id === id);
-          if (it) { it.qty = Number(it.qty) + 1; saveState(); render(); }
+          if (it) { it.qty = Number((Number(it.qty) + 1).toFixed(1)); it.lastUpdated = new Date().toISOString(); saveState(); render(); }
           break;
         }
         case 'inv-dec': {
           const it = state.inventory.find(x => x.id === id);
-          if (it && it.qty > 0) { it.qty = Number(it.qty) - 1; saveState(); render(); }
+          if (it && Number(it.qty) > 0) { it.qty = Math.max(0, Number((Number(it.qty) - 1).toFixed(1))); it.lastUpdated = new Date().toISOString(); saveState(); render(); }
+          break;
+        }
+        case 'goto-contact': {
+          if (ui.view !== 'home') {
+            navigate('home');
+            setTimeout(() => {
+              const sec = document.getElementById('contactSection');
+              if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          } else {
+            const sec = document.getElementById('contactSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          }
+          break;
+        }
+        case 'toggle-ai-panel': {
+          ui.aiPanelOpen = !ui.aiPanelOpen;
+          renderAiAssistantOverlay();
+          if (ui.aiPanelOpen) {
+            const inp = document.getElementById('aiPanelInput');
+            if (inp) inp.focus();
+          }
+          break;
+        }
+        case 'open-ai-full': {
+          ui.aiPanelOpen = false;
+          if (state.session && canAccessErpPage('ai')) navigate('erp', { page: 'ai' });
+          else navigate('ai');
+          break;
+        }
+        case 'refresh-ai': {
+          render();
+          toast('RESTOX AI Updated', 'All inventory, wastage & sales insights recalculated from LocalStorage.', 'lime');
+          break;
+        }
+        case 'open-inventory-from-ai': {
+          hideModal();
+          ui.aiPanelOpen = false;
+          if (state.session && canAccessErpPage('inventory')) navigate('erp', { page: 'inventory' });
+          else navigate('erp', { page: 'inventory' });
+          break;
+        }
+        case 'ai-inv-filter': {
+          ui.aiInvFilter = actEl.dataset.status || 'All';
+          render();
+          break;
+        }
+        case 'ai-notif-filter': {
+          ui.aiNotifFilter = actEl.dataset.filter || 'All';
+          render();
+          break;
+        }
+        case 'ai-notif-read': {
+          const k = actEl.dataset.key;
+          if (!state.aiMeta) state.aiMeta = { readKeys: [], dismissedKeys: [] };
+          if (k && !state.aiMeta.readKeys.includes(k)) state.aiMeta.readKeys.push(k);
+          saveState();
+          render();
+          break;
+        }
+        case 'ai-notif-dismiss': {
+          const k = actEl.dataset.key;
+          if (!state.aiMeta) state.aiMeta = { readKeys: [], dismissedKeys: [] };
+          if (k && !state.aiMeta.dismissedKeys.includes(k)) state.aiMeta.dismissedKeys.push(k);
+          saveState();
+          render();
+          toast('Alert Dismissed', 'You can restore dismissed alerts anytime from the Notification Centre.', 'neutral');
+          break;
+        }
+        case 'ai-mark-all-read': {
+          const ai = runRestoxAiAnalysis();
+          if (!state.aiMeta) state.aiMeta = { readKeys: [], dismissedKeys: [] };
+          ai.notifications.forEach(n => {
+            if (!state.aiMeta.readKeys.includes(n.key)) state.aiMeta.readKeys.push(n.key);
+          });
+          saveState();
+          render();
+          toast('All AI Alerts Marked Read', 'Unread counter cleared.', 'success');
+          break;
+        }
+        case 'ai-restore-notifs': {
+          if (state.aiMeta) state.aiMeta.dismissedKeys = [];
+          saveState();
+          render();
+          break;
+        }
+        case 'ai-view-product': {
+          openAiProductModal(id);
           break;
         }
         case 'ai-quick': {
@@ -4051,7 +5289,7 @@
           break;
         }
         case 'clear-ai-chat': {
-          ui.aiChat = [{ role: 'bot', text: 'Chat cleared. Ask any question about your RESTOX demo data.' }];
+          ui.aiChat = [{ role: 'bot', text: 'Conversation cleared. Ask RESTOX AI anything about your live restaurant inventory, expiry, wastage, or sales.' }];
           render();
           break;
         }
@@ -4069,7 +5307,10 @@
           ui.menuSearch = '';
           ui.orderFilter = 'All';
           ui.orderSearch = '';
-          ui.aiChat = [{ role: 'bot', text: 'Demo data reset. Ready to analyze your freshly seeded RESTOX data.' }];
+          ui.aiInvFilter = 'All';
+          ui.aiNotifFilter = 'All';
+          ui.aiPanelOpen = false;
+          ui.aiChat = [{ role: 'bot', text: 'Demo data reset. RESTOX AI is ready to analyse your freshly seeded data.' }];
           try {
             const u = new URL(window.location.href);
             u.searchParams.delete('table');
@@ -4186,22 +5427,25 @@
         e.preventDefault();
         const fd = new FormData(form);
         const id = String(fd.get('id') || '').trim();
+        const rawIng = String(fd.get('ingredients') || '');
+        const ingredients = rawIng.split(',').map(s => s.trim()).filter(Boolean);
         const payload = {
           name: String(fd.get('name') || '').trim(),
           category: String(fd.get('category') || 'Main Course'),
           price: Math.max(1, Math.round(Number(fd.get('price')) || 1)),
           description: String(fd.get('description') || '').trim(),
+          ingredients,
           available: fd.get('available') === 'on',
           featured: fd.get('featured') === 'on'
         };
         if (id) {
           const d = state.menu.find(x => x.id === id);
           if (d) Object.assign(d, payload);
-          toast('Dish Updated', `${payload.name} synced to public menu.`, 'success');
+          toast('Dish Updated', `${payload.name} synced to public menu & RESTOX AI.`, 'success');
         } else {
           const newId = 'M' + String(Date.now()).slice(-4);
           state.menu.unshift({ id: newId, ...payload });
-          toast('Dish Added', `${payload.name} added to menu.`, 'success');
+          toast('Dish Added', `${payload.name} added to menu & RESTOX AI.`, 'success');
         }
         saveState();
         hideModal();
@@ -4215,17 +5459,21 @@
         const id = String(fd.get('id') || '').trim();
         const payload = {
           name: String(fd.get('name') || '').trim(),
-          qty: Math.max(0, Math.round(Number(fd.get('qty')) || 0)),
+          qty: Math.max(0, Number(Number(fd.get('qty')).toFixed(1)) || 0),
           unit: String(fd.get('unit') || 'kg').trim(),
-          minStock: Math.max(0, Math.round(Number(fd.get('minStock')) || 0))
+          minStock: Math.max(0, Number(Number(fd.get('minStock')).toFixed(1)) || 0),
+          dailyConsumption: Math.max(0.1, Number(Number(fd.get('dailyConsumption')).toFixed(1)) || 1),
+          targetCoverageDays: Math.max(1, Math.round(Number(fd.get('targetCoverageDays')) || 7)),
+          expiryDate: String(fd.get('expiryDate') || isoDateOffset(14)),
+          lastUpdated: new Date().toISOString()
         };
         if (id) {
           const it = state.inventory.find(x => x.id === id);
           if (it) Object.assign(it, payload);
-          toast('Inventory Updated', `${payload.name} saved.`, 'success');
+          toast('Inventory Updated', `${payload.name} saved — RESTOX AI recalculated.`, 'success');
         } else {
-          state.inventory.unshift({ id: 'I' + String(Date.now()).slice(-4), ...payload });
-          toast('Inventory Item Added', `${payload.name} added.`, 'success');
+          state.inventory.unshift({ id: 'I' + String(Date.now()).slice(-4), purchaseQty: payload.qty, ...payload });
+          toast('Inventory Item Added', `${payload.name} added — RESTOX AI recalculated.`, 'success');
         }
         saveState();
         hideModal();
@@ -4241,6 +5489,19 @@
         ui.aiChat.push({ role: 'user', text: q });
         ui.aiChat.push({ role: 'bot', text: generateAiAnswer(q) });
         render();
+        return;
+      }
+
+      if (form.id === 'aiPanelForm') {
+        e.preventDefault();
+        const inp = document.getElementById('aiPanelInput');
+        const q = (inp.value || '').trim();
+        if (!q) return;
+        ui.aiChat.push({ role: 'user', text: q });
+        ui.aiChat.push({ role: 'bot', text: generateAiAnswer(q) });
+        render();
+        const nextInp = document.getElementById('aiPanelInput');
+        if (nextInp) nextInp.focus();
         return;
       }
 
